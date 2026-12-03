@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" 
+content="width=device-width, initial-scale=1"><title>Alur Belajar – Nexora Academy</title><script>
+try{document.documentElement.dataset.theme=localStorage.getItem("nx-theme")||"dark"}catch(e)
+{document.documentElement.dataset.theme="dark"}</script><link 
+href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" 
+rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><header id="hdr"></header><main>
+
+<div class="wrap phero"><h1>Bagaimana Proses Belajar di Nexora Academy?</h1><p 
+class="big">Alur belajar yang terstruktur, fleksibel, dan berbasis praktik untuk 
+membantumu menguasai keterampilan digital secara nyata.</p></div>
+<section><div class="wrap"><h2>5 Tahap Alur Pembelajaran</h2><p 
+class="lead">Ikuti proses belajar yang sistematis, mulai dari memilih program 
+hingga mendapatkan sertifikat</p><div class="flow" id="flow"></div></div></section>
+<section><div class="wrap"><h2>Detail Setiap Tahapan</h2><p 
+class="lead">Ketahui lebih dalam apa yang akan dilakukan di setiap tahapan pembelajaran</p><div 
+class="chips" id="tabs" style="margin-top:24px" role="tablist"></div><div 
+class="box" id="dt" style="margin-top:16px;padding:32px"></div></div></section>
+</main><footer id="ftr"></footer><script src="data.js"></script><script>chrome("Alur Belajar");
+
+const D=[['Pilih Kursus','Tentukan program sesuai minat, tujuan, dan level kemampuanmu.',
+['Melihat daftar program kursus','Cek detail, level, dan durasi','Memilih kursus yang sesuai']],
+['Belajar Materi','Akses materi secara online, lengkap, terstruktur, dan bisa konsultasi dengan mentor',
+['Ikuti video pembelajaran','Memahami modul dan studi kasus','Memahami konsep melalui contoh nyata']],
+['Praktik','Mengerjakan latihan di setiap materi dan dapatkan masukan dari mentor.',
+['Mengerjakan latihan tiap materi','Mendapatkan feedback dari mentor','Mengulangi latihan sampai memahami']],
+['Mengerjakan Project','Buat proyek akhir untuk mengasah kemampuan dan membangun portofolio.',
+['Menerapkan semua materi yang sudah dipelajari','Membuat project sesuai brief','Menyusun hasilnya menjadi portofolio']],
+['Dapatkan Sertifikat','Selesaikan seluruh rangkaian belajar dan dapatkan sertifikat resmi dari Nexora Academy.',
+['Menyelesaikan seluruh modul','Mengirim project akhir','Mendapatkan sertifikat']]];
+$('#flow').innerHTML=D.map((s,i)=>`<div class="step"><b class="n">${i+1}</b><b class="t">
+    ${s[0]}</b><span>${s[1]}</span></div>`).join('<hr>');
+$('#tabs').innerHTML=D.map((s,i)=>`<button class="chip" role="tab" data-i="${i}">${i+1}. 
+    ${s[0]}</button>`).join('');
+function show(i){$$('#tabs .chip').forEach((c,j)=>c.setAttribute('aria-pressed',i===j));
+$('#dt').innerHTML=`<h3 style="font-size:22px">${D[i][0]}</h3><p class="lead">
+    ${D[i][1]}</p><ul class="ck" style="margin-top:12px">${D[i][2]
+    .map(x=>`<li>${x}</li>`).join('')}</ul>`}
+$$('#tabs .chip').forEach((c,i)=>c.onclick=()=>show(i));show(0);
+$('main').insertAdjacentHTML('beforeend',CTA1);</script></body></html>

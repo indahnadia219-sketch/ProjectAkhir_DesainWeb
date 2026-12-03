@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kursus – Nexora Academy</title><script>try{document.documentElement.dataset.theme=localStorage.getItem("nx-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><header id="hdr"></header><main>
+<div class="wrap phero"><h1>Pilih Program Kursus Sesuai Tujuan</h1><p class="big">Berbagai Program Pembelajaran Teknologi yang terstruktur, praktis, dan relevan dengan kebutuhan industri.</p><a class="btn" href="#daftar">Lihat Semua Kursus ⟶</a></div>
+<div class="wrap"><div class="g4" style="margin-top:56px"><div class="box"><span class="num">1</span><h3>Kurikulum Terstruktur</h3><p>Materi disusun bertahap dari dasar hingga mahir.</p></div><div class="box"><span class="num">2</span><h3>Berbasis Pratik</h3><p>Belajar langsung melalui latihan dan proyek nyata.</p></div><div class="box"><span class="num">3</span><h3>Mentor Profesional</h3><p>Didampingi oleh mentor yang berpengalaman</p></div><div class="box"><span class="num">4</span><h3>Sertifikasi Resmi</h3><p>Dapatkan sertifikasi sebagai bukti kompetesi</p></div></div></div>
+<section id="daftar"><div class="wrap"><h2>Daftar Program Kursus</h2>
+<div class="cat"><aside class="side" aria-label="Filter kursus"><h4>Filter Kursus</h4><h4>Kategori</h4><div id="fk"></div><h4>Level</h4><div id="fl"></div><h4>Harga</h4><label><input type="checkbox" name="h" value="lt"> &lt; 1.000.000</label><label><input type="checkbox" name="h" value="gt"> &gt; 1.000.000</label></aside>
+<div style="flex:1"><div id="cn" class="lead" style="margin:0 0 16px" aria-live="polite"></div><div class="cgrid" id="cg"></div></div></div></div></section>
+<section><div class="wrap cta"><h2>Masih Bingung Memilih Kursus?</h2><p>Konsultasikan kebutuhan belajarmu dengan tim kami dan dapatkan rekomendasi program yang paling sesuai.</p><div class="row"><a class="btn" href="kontak.html">Hubungi Kami ⟶</a></div></div></section></main><footer id="ftr"></footer><script src="data.js"></script><script>chrome("Kursus");
+
+const q=new URLSearchParams(location.search).get('bidang');
+$('#fk').innerHTML=F.map((f,i)=>`<label><input type="checkbox" name="k" value="${i}"${q==i?' checked':''}> ${f[0]}</label>`).join('');
+$('#fl').innerHTML=lv.map(l=>`<label><input type="checkbox" name="l" value="${l}"> ${l}</label>`).join('');
+const sel=n=>$$('input[name='+n+']:checked').map(x=>x.value);
+function draw(){
+  const k=sel('k'),l=sel('l'),h=sel('h');
+  const r=C.filter(c=>(!k.length||k.includes(String(c.f)))&&(!l.length||l.includes(c.l))&&(!h.length||h.some(x=>x==='lt'?c.p<1e6:c.p>1e6)));
+  $('#cn').textContent=r.length+' kursus ditemukan';
+  $('#cg').innerHTML=r.length?r.map(c=>`<article class="card">${ph('kursus-'+(c.i+1),160,F[c.f][1])}<div class="body"><span class="tag">${c.l}</span><h3>${c.n}</h3><p>${c.t}</p><div class="price">${rp(c.p)}</div><a class="btn out" href="detail-kursus.html?id=${c.i}">Lihat Detail ⟶</a></div></article>`).join(''):'<p class="empty">Tidak ada kursus yang cocok dengan filter ini.</p>';
+}
+$$('.side input').forEach(x=>x.onchange=draw);draw();</script></body></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail Kursus – Nexora Academy</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("nx-theme")||"dark"}
+catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" 
+rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><header id="hdr">
+</header><main><div class="wrap" id="app"></div></main><footer id="ftr"></footer>
+<script src="data.js"></script><script>chrome("Kursus");
+
+const id=Math.min(Math.max(+new URLSearchParams(location.search).get('id')||0,0),C.length-1),c=C[id],f=F[c.f][0],L=id%3;
+document.title=c.n+' ('+c.l+') – Nexora Academy';
+const W3={sub:'Pelajari Dasar Hingga Membangun Website Modern Dan Responsif Dengan Teknologi yang di gunakan di industri',
+about:'Kursus Web Development level Intermediate dirancang untuk kamu yang sudah memahami dasar HTML, CSS, JavaScript, dan pemrograman backend dasar. Di kelas ini, kamu akan mempelajari pengembangan aplikasi web modern menggunakan framework populer, perancangan RESTful API, manajemen state, keamanan autentikasi, hingga proses deployment ke server produksi.',
+learn:['Menguasai JavaScript modern (ES6+) dan konsep asynchronous programming','Membangun antarmuka interaktif berbasis komponen menggunakan framework modern','Merancang dan mengembangkan RESTful API yang aman dan terstruktur','Mengimplementasikan sistem autentikasi modern (JWT & Role-Based Access)','Menerapkan alur kerja Git kolaboratif, testing dasar, dan cloud deployment'],
+tools:['JavaScript (ES6+)','GitHub Workflow','MySQL','Node.js','Next.js','Tailwind CSS']};
+const isW=id===10,isB=id===9;
+const sub=isW?W3.sub:c.t;
+const about=isW?W3.about:`Kursus ${f} level ${c.l} dirancang untuk kamu yang ${['baru mulai belajar dari nol','sudah memahami dasar dan ingin naik level','ingin menguasai keterampilan tingkat lanjut dan siap bekerja'][L]}. ${c.t} Kamu akan belajar melalui materi bertahap, latihan, dan proyek nyata bersama mentor.`;
+const learn=isW?W3.learn:FD[c.f].m.slice(L,L+5).map(x=>'Memahami dan mempraktikkan '+x.toLowerCase());
+const tools=isW?W3.tools:FD[c.f].tools.split(' · ');
+const mods=isB?['Pengenalan Web & Internet','HTML Dasar','CSS Dasar','Layout & Responsive Design','JavaScript Dasar','Git, GitHub, & Deployment','Final Project']:[...FD[c.f].m,'Final Project'];
+const who=isB?['Baru mulai belajar coding dan pengembangan web.','Ingin membuat website sendiri seperti portofolio, blog, atau profil.','Ingin membangun dasar yang kuat untuk meniti karier sebagai web developer.']:['Baru mulai belajar '+f+'.','Ingin membangun portofolio di bidang '+f+'.','Ingin mempersiapkan karier di bidang '+f+'.'];
+const proj=isB?['Personal Portofolio Website','Membangun website portofolio pribadi yang responsif berisi profil, keterampilan, dan karya']:['Proyek Akhir '+f,'Membuat proyek akhir yang menerapkan seluruh materi dan siap masuk portofolio.'];
+const adv=[['Kurikulum Terstruktur','Materi disusun bertahap dan mudah diikuti.'],['Berbasis Praktik','Banyak latihan dan project nyata.'],['Mentor Profesional','Dibimbing oleh mentor berpengalaman'],['Sertifikat Resmi','Mendapatkan sertifikat sebagai bukti kompetensi.']];
+$('#app').innerHTML=`<p class="lead" style="padding-top:32px"><a href="kursus.html" class="pur">Kursus</a> / ${f}</p>
+<div class="dl"><div><span class="tag">${c.l}</span><h1 style="margin:12px 0;font-size:40px">${c.n}</h1><p class="big" style="margin:0">${sub}</p>
+<div class="meta"><span>⏱ ${DUR[L]}</span><span>📚 ${MOD[L]} Modul</span><span>${c.l}</span></div>${ph('kursus-'+(id+1),300,F[c.f][1])}
+<div class="sec"><h2>Tentang Kursus</h2><p>${about}</p></div>
+<div class="sec"><h2>Apa yang akan dipelajari</h2><ul class="ck">${learn.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="sec"><h2>Tools</h2><div class="tags" style="display:flex;gap:8px;flex-wrap:wrap">${tools.map(t=>`<span class="chip">${t}</span>`).join('')}</div></div>
+<div class="sec"><h2>Keunggulan Kursus</h2><div class="g2" style="margin-top:0">${adv.map((a,i)=>`<div class="box" style="min-height:0"><span class="num">${i+1}</span><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('')}</div></div>
+<div class="sec"><h2>Materi Kursus</h2><ol class="mod">${mods.map(m=>`<li>${m}</li>`).join('')}</ol></div>
+<div class="sec"><h2>Cocok untuk siapa?</h2><ul class="ck">${who.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="sec"><h2>Project: ${proj[0]}</h2><p>${proj[1]}</p></div></div>
+<aside class="dside"><h3>Ringkasan kursus</h3><div class="price" style="font-size:28px;margin:8px 0">${rp(c.p)}</div><ul><li><span>Bidang</span>${f}</li><li><span>Level</span>${c.l}</li><li><span>Durasi</span>${DUR[L]}</li><li><span>Modul</span>${MOD[L]}</li><li><span>Format</span>Online</li></ul><a class="btn" href="pendaftaran.html?kursus=${id}">Daftar Sekarang</a><a class="btn out" href="kursus.html" style="margin-top:10px">Lihat Kursus Lain</a></aside></div>`;
+$('main').insertAdjacentHTML('beforeend',CTA1);</script></body></html>

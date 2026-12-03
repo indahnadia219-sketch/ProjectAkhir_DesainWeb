@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="id">
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home – Nexora Academy</title><script>try{document.documentElement.dataset.theme=localStorage.getItem("nx-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><header id="hdr"></header><main>
+<div class="wrap hero"><div>
+    <h1>Upgrade Your Skills, Shape <span class="pur">Your Future</span></h1>
+<p class="big">Kembangkan potensi digitalmu melalui kursus praktis di bidang teknologi dan 
+    kreativitas. Belajar dari dasar, bangun proyek nyata, persiapkan dirimu untuk masa depan, 
+    serta keterampilan karier yang dibutuhkan oleh para profesional di industri digital.</p>
+<div class="row"><a class="btn" href="kursus.html">Jelajahi Kursus</a>
+    <a class="btn out" href="pendaftaran.html">Daftar Sekarang</a></div></div>
+<div class="ph visual"><pre class="term" id="typed" aria-hidden="true">
+</pre><img src="gambar/hero.jpg" data-n="hero" alt="Nexora Academy" onerror="imgErr(this)"></div></div>
+<section><div class="wrap"><h2>Kenapa harus belajar dengan kami?</h2>
+<p class="lead">Di Nexora Academy, kamu belajar melalui praktik, eksplorasi, 
+    dan proyek yang membantu mengembangkan kemampuanmu.</p>
+<div class="g4"><div class="box">
+    <span class="num">1</span><h3>Mentor Industri</h3>
+    <p>Belajar langsung dari para ahli seperti software engineer aktif dan desainer senior.</p></div>
+<div class="box"><span class="num">2</span>
+    <h3>Pembelajaran Berbasis Proyek</h3><p>Mengerjakan proyek nyata untuk membangun kemampuan 
+    dan portofolio.</p></div>
+<div class="box"><span class="num">3</span>
+    <h3>Kurikulum Terstruktur</h3><p>Materi pembelajaran disusun bertahap agar kamu 
+    berkembang dari tingkat dasar hingga siap bekerja.</p></div>
+<div class="box"><span class="num">4</span>
+    <h3>Sertifikat Terpercaya</h3><p>Mendapatkan sertifikat yang diakui oleh perusahaan 
+    teknologi global.</p></div></div></div></section>
+<section><div class="wrap"><h2>Program Kursus</h2><p class="lead">Pilih jalur belajar yang sesuai dengan kebutuhan karier digitalmu.</p>
+<div class="car"><button class="arrow" id="prev" aria-label="Sebelumnya"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="track" id="track" tabindex="0" aria-label="Daftar kursus"></div><button class="arrow" id="next" aria-label="Berikutnya"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div></div></section>
+<section><div class="wrap"><h2>Alur Pembelajaran</h2><p class="lead">Metode belajar bertahap untuk mendapatkan kemampuan secara berkelanjutan.</p><div class="flow" id="flow"></div></div></section>
+<section><div class="wrap"><h2 style="font-size:36px">Mentor</h2><p class="lead" style="color:var(--ink)">Belajar dengan arahan yang tepat kembangkan kemampuanmu dengan dukungan mentor yang membantu memahami materi, mengeksplorasi ide, dan menyelesaikan proyek.</p>
+<div class="banner"><div class="ph" style="height:302px"><span>👩‍🏫</span><img src="gambar/mentor.jpg" data-n="mentor" alt="" onerror="imgErr(this)"></div><h3>Kenali Mentor Kami</h3><p>Temukan mentor sesuai bidang yang ingin kamu pelajari dan kenali pengalaman mereka di dunia digital.</p><a class="btn" href="mentor.html">Lihat Mentor</a></div></div></section>
+<section><div class="wrap"><h2>Proyek Peserta Kursus</h2><p class="lead">Lihat bagaimana ide dan keterampilan digital dapat diwujudkan menjadi proyek yang menarik.</p><div class="ptrack" id="ptrack" tabindex="0" aria-label="Daftar proyek"></div></div></section>
+<section><div class="wrap"><h2>Testimoni</h2><p class="lead" style="color:var(--ink)">Cerita Mereka, Inspirasi untukmu Setiap perjalanan belajar punya cerita. Temukan bagaimana proses belajar dan berkarya dapat membuka peluang baru.</p>
+<div class="g3"><div class="tcard"><div class="who"><span class="num">D</span><div><b>Dokja Kim</b><span>Web Development</span></div></div><p>Kurikulum yang terstruktur membantu saya memahami pemrograman lebih jauh dari sekadar belajar sendiri. Materinya sangat jelas.</p></div>
+<div class="tcard"><div class="who"><span class="num">J</span><div><b>Yoo Joonghyuk</b><span>UI/UX Design</span></div></div><p>Membuat prototipe dengan arahan desain memberikan saya kepercayaan diri untuk menghadapi proyek profesional.</p></div>
+<div class="tcard"><div class="who"><span class="num">S</span><div><b>Han Sooyoung</b><span>Web App Development</span></div></div><p>Latihan coding dan studi kasus membantu saya memahami konsep teknis yang dibutuhkan dalam pekerjaan.</p></div></div></div></section>
+<script>document.write('')</script></main><footer id="ftr"></footer><script src="data.js"></script><script>chrome("Home");
+
+$('#track').innerHTML=C.map(courseCard).join('');
+const stp=()=>($('.card')||{offsetWidth:373}).offsetWidth+39;
+$('#prev').onclick=()=>$('#track').scrollBy({left:-stp(),behavior:'smooth'});$('#next').onclick=()=>$('#track').scrollBy({left:stp(),behavior:'smooth'});
+$('#flow').innerHTML=STEPS.map((s,i)=>`<div class="step"><b class="n">${i+1}</b><b class="t">${s[0]}</b><span>${s[1]}</span></div>`).join('<hr>');
+$('#ptrack').innerHTML=PJ.map((p,j)=>`<article class="pcard">${ph('projek-'+(j+1),235,(F.find(f=>f[0]===p[0])||F[0])[1])}<div class="in"><span class="tag">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p><div class="tech">${p[3]}</div><a href="projek.html">Lihat Project</a></div></article>`).join('');
+document.body.insertAdjacentHTML('beforeend','');
+$('main').insertAdjacentHTML('beforeend',CTA1);
+const full=['const kamu = "pemula";','belajar("Python");','bangun("proyek nyata");','// siap kerja'].join('\n'),ty=$('#typed');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)ty.textContent=full;else{let i=0;(function t(){if(!ty.isConnected)return;ty.textContent=full.slice(0,i)+(i%2?'▍':' ');if(i++<full.length)setTimeout(t,55);else ty.textContent=full})()}
+</script></body></html>
