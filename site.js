@@ -1,3 +1,11 @@
+/* =====================================================
+   SITE.JS — skrip bersama untuk semua halaman
+   1. Fungsi bantu escapeHTML (dipakai mentor.js, projek.js, pendaftaran.js)
+   2. Switch mode gelap / terang (disimpan di localStorage)
+   3. Menu navigasi mobile (tombol ☰)
+   ===================================================== */
+
+// Mengamankan teks sebelum dimasukkan ke innerHTML
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, function (char) {
         return {
@@ -78,8 +86,8 @@ function escapeHTML(value) {
     // ---------- menu mobile ----------
 
     function setupMobileMenu() {
-        var button = document.querySelector("button.menu-toggle");
-        var nav = document.querySelector(".main-nav");
+        var button = document.querySelector(".nx-menu-btn");
+        var nav = document.querySelector(".nx-nav");
 
         if (!button || !nav) return;
 

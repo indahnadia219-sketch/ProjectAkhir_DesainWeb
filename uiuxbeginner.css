@@ -4,16 +4,10 @@ html{scroll-behavior:smooth}
 body{font-family:'Inter',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
 a{color:inherit;text-decoration:none}
 .container{width:min(88%,1320px);margin-inline:auto}
-.site-header{width:min(88%,1320px);height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
-.brand{display:flex;flex-direction:column;font-size:17px;font-weight:800;line-height:1.05;min-width:130px}
-.brand strong{color:var(--purple-hover)}
-.main-nav{display:flex;align-items:center;gap:27px;font-size:12px;color:var(--text-soft)}
-.main-nav a:hover,.main-nav .active{color:var(--text);font-weight:700}
 .button{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;font-size:12px;font-weight:700;transition:.2s ease}
 .button-primary{background:var(--purple);border:1px solid var(--purple);color:#fff}
 .button-primary:hover{background:var(--purple-hover); color: #fff;}
 .button-outline{border:1px solid var(--border-strong);color:var(--text)}
-.header-cta{min-width:140px}
 .course-hero{display:grid;grid-template-columns:1.25fr .9fr;align-items:center;gap:70px;padding-top:24px;padding-bottom:28px}
 .back-link{display:inline-flex;gap:10px;align-items:center;font-weight:600;margin-bottom:22px}
 .back-link:first-letter{font-size:22px}
@@ -67,17 +61,7 @@ h2{font-size:28px;line-height:1.2;margin-bottom:10px;letter-spacing:-.5px}
 .closing h2{font-size:32px;margin-bottom:14px}
 .closing p{color:var(--muted);line-height:1.6}
 .closing-actions{display:flex;justify-content:center;gap:14px;margin-top:24px}
-.site-footer{padding-bottom:35px}
-.footer-columns{display:grid;grid-template-columns:repeat(4,1fr);gap:50px;padding:15px 0 65px}
-.footer-columns h4{font-size:13px;margin-bottom:14px}
-.footer-columns p,.footer-columns a{font-size:12px;color:var(--text-soft);line-height:1.9}
-.footer-columns a{display:block}
-.footer-columns a:hover,.footer-bottom a:hover{color:var(--purple-hover)}
-.footer-bottom{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-soft);padding:0 4px}
-.footer-bottom div{display:flex;gap:25px}
 @media(max-width:900px){
- .site-header{height:auto;min-height:75px;flex-wrap:wrap;padding:18px 0}
- .main-nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:14px}
  .course-hero{gap:28px;grid-template-columns:1.1fr .9fr}
  h1{font-size:34px}
  .course-layout{gap:6%;grid-template-columns:minmax(0,1.3fr) minmax(250px,.8fr)}
@@ -86,12 +70,7 @@ h2{font-size:28px;line-height:1.2;margin-bottom:10px;letter-spacing:-.5px}
 }
 @media(max-width:650px){
  body{font-size:13px}
- .container,.site-header{width:90%}
- .site-header{gap:12px}
- .brand{min-width:90px}
- .header-cta{min-width:0;padding:9px 12px}
- .main-nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px;font-size:11px}
- .main-nav a{white-space:nowrap}
+ .container {width:90%}
  .course-hero{display:flex;flex-direction:column-reverse;align-items:stretch;gap:20px;padding-top:20px}
  .hero-image{height:auto;max-height:230px}
  h1{font-size:34px}
@@ -107,6 +86,4 @@ h2{font-size:28px;line-height:1.2;margin-bottom:10px;letter-spacing:-.5px}
  .closing{padding:65px 0}
  .closing h2{font-size:26px}
  .closing p br{display:none}
- .footer-columns{grid-template-columns:repeat(2,1fr);gap:30px;padding-bottom:40px}
- .footer-bottom{gap:18px;align-items:flex-start;flex-direction:column}
 }

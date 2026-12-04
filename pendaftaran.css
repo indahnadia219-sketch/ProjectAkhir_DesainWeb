@@ -1,7 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-
-
 * {
     box-sizing: border-box;
 }
@@ -17,55 +13,6 @@ body {
     font-family: 'Inter', Arial, sans-serif;
 }
 
-/* HEADER */
-
-.site-header {
-    width: min(100% - 9%, 1320px);
-    min-height: 68px;
-    margin: 0 auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-}
-
-.brand {
-    display: flex;
-    flex-direction: column;
-
-    color: var(--text);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.05;
-}
-
-.brand strong {
-    color: var(--purple);
-}
-
-.main-nav {
-    display: flex;
-    align-items: center;
-    gap: 26px;
-}
-
-.main-nav a,
-.footer-columns a,
-.footer-bottom a {
-    color: var(--text-soft);
-    text-decoration: none;
-    font-size: 13px;
-}
-
-.main-nav a:hover,
-.footer-columns a:hover,
-.footer-bottom a:hover {
-    color: var(--purple-hover);
-}
-
-.header-button,
 .submit-button {
     border: none;
     background: var(--purple);
@@ -77,18 +24,8 @@ body {
     transition: background .2s ease, opacity .2s ease;
 }
 
-.header-button {
-    padding: 13px 25px;
-    font-size: 13px;
-}
-
-.header-button:hover,
 .submit-button:not(:disabled):hover {
     background: var(--purple-hover); color: #fff;}
-
-.menu-toggle {
-    display: none;
-}
 
 /* MAIN */
 
@@ -259,138 +196,19 @@ main {
     font-size: 13px;
 }
 
-/* FOOTER */
-
-.site-footer {
-    width: min(100% - 12%, 1320px);
-    margin: 100px auto 0;
-    padding-bottom: 35px;
-}
-
-.footer-columns {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr 1.2fr 1fr;
-    gap: 50px;
-}
-
-.footer-columns h3 {
-    margin: 0 0 18px;
-    font-size: 13px;
-}
-
-.footer-columns p,
-.footer-columns a {
-    font-size: 12px;
-    line-height: 1.65;
-}
-
-.footer-columns p {
-    color: var(--text-soft);
-    margin: 0;
-}
-
-.footer-columns a {
-    display: block;
-    margin: 0 0 7px;
-}
-
-.footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    margin-top: 75px;
-    color: var(--text-soft);
-    font-size: 11px;
-}
-
-.footer-bottom div {
-    display: flex;
-    gap: 25px;
-}
-
-.footer-bottom a {
-    font-size: 11px;
-}
-
 /* TABLET */
 
 @media (max-width: 900px) {
 
-    .site-header {
-        width: min(100% - 8%, 700px);
-    }
-
-    .main-nav {
-        gap: 13px;
-    }
-
-    .main-nav a {
-        font-size: 11px;
-    }
-
-    .header-button {
-        padding: 11px 14px;
-        font-size: 11px;
-    }
-
     main {
         width: min(100% - 9%, 760px);
         margin-top: 70px;
-    }
-
-    .footer-columns {
-        gap: 25px;
     }
 }
 
 /* MOBILE */
 
 @media (max-width: 650px) {
-
-    .site-header {
-        min-height: 66px;
-    }
-
-    .main-nav {
-        display: none;
-        position: absolute;
-        z-index: 5;
-
-        top: 62px;
-        left: 4%;
-        right: 4%;
-
-        padding: 20px;
-        background: var(--panel);
-
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .main-nav.open {
-        display: flex;
-    }
-
-    .main-nav a {
-        font-size: 14px;
-    }
-
-    .header-button {
-        margin-left: auto;
-    }
-
-    .menu-toggle {
-        display: block;
-
-        border: 1px solid var(--border);
-        background: transparent;
-        color: var(--text);
-
-        padding: 8px 10px;
-        font-size: 18px;
-        cursor: pointer;
-    }
 
     main {
         margin-top: 55px;
@@ -454,24 +272,7 @@ main {
         margin-top: 28px;
         font-size: 17px;
     }
-
-    .site-footer {
-        margin-top: 70px;
-    }
-
-    .footer-columns {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 32px;
-    }
-
-    .footer-bottom {
-        margin-top: 45px;
-        align-items: flex-start;
-        gap: 20px;
-        flex-direction: column;
-    }
 }
-
 
 /* KONFIRMASI PENDAFTARAN BERHASIL */
 
@@ -595,4 +396,3 @@ main {
         font-size: 21px;
     }
 }
-

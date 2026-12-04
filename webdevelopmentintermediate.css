@@ -1,3 +1,7 @@
+/* =========================
+   GENERAL
+========================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -26,53 +30,6 @@ a {
     color: inherit;
 }
 
-
-/* =========================
-   NAVBAR
-========================= */
-
-.navbar {
-    width: 90%;
-    max-width: 1300px;
-    margin: auto;
-    min-height: 65px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-}
-
-.logo {
-    font-size: 17px;
-    font-weight: bold;
-    line-height: 1.1;
-}
-
-.logo span {
-    display: block;
-    color: var(--purple);
-}
-
-.navbar nav {
-    display: flex;
-    gap: 25px;
-    align-items: center;
-}
-
-.navbar nav a {
-    font-size: 13px;
-    color: var(--text-soft);
-    transition: 0.3s;
-}
-
-.navbar nav a:hover,
-.navbar nav a.active {
-    color: var(--text);
-    font-weight: bold;
-}
-
-.nav-button,
 .register-button {
     display: inline-block;
     background: var(--purple);
@@ -83,10 +40,8 @@ a {
     transition: 0.3s;
 }
 
-.nav-button:hover,
 .register-button:hover {
     background: var(--purple-hover); color: #fff;}
-
 
 /* =========================
    HERO SECTION
@@ -139,7 +94,6 @@ a {
     border-radius: 14px;
 }
 
-
 /* =========================
    MAIN LAYOUT
 ========================= */
@@ -165,7 +119,6 @@ a {
     color: var(--muted);
 }
 
-
 /* =========================
    ABOUT
 ========================= */
@@ -174,7 +127,6 @@ a {
     text-align: justify;
     max-width: 750px;
 }
-
 
 /* =========================
    LEARNING
@@ -200,7 +152,6 @@ a {
     font-size: 19px;
     font-weight: bold;
 }
-
 
 /* =========================
    TOOLS
@@ -277,7 +228,6 @@ a {
     font-size: 30px;
 }
 
-
 /* =========================
    MATERIALS
 ========================= */
@@ -293,7 +243,6 @@ a {
     color: var(--text-soft);
     line-height: 1.4;
 }
-
 
 /* =========================
    FINAL PROJECT
@@ -320,7 +269,6 @@ a {
     font-size: 13px;
     text-align: justify;
 }
-
 
 /* =========================
    SIDEBAR
@@ -377,7 +325,6 @@ a {
     padding: 10px 20px;
 }
 
-
 /* =========================
    ADVANTAGES
 ========================= */
@@ -403,7 +350,6 @@ a {
     font-size: 10px;
 }
 
-
 /* =========================
    SUITABLE COURSE
 ========================= */
@@ -428,7 +374,6 @@ a {
     font-size: 16px;
     font-weight: bold;
 }
-
 
 /* =========================
    CALL TO ACTION
@@ -467,77 +412,11 @@ a {
     background: var(--purple);
     border-color: var(--purple); color: #fff;}
 
-
-/* =========================
-   FOOTER
-========================= */
-
-.footer {
-    padding-bottom: 25px;
-}
-
-.footer-content {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 50px;
-    padding-bottom: 65px;
-}
-
-.footer-content h4 {
-    font-size: 13px;
-    margin-bottom: 15px;
-}
-
-.footer-content p,
-.footer-content a {
-    display: block;
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 10px;
-}
-
-.footer-content a:hover,
-.footer-bottom a:hover {
-    color: var(--purple-accent);
-}
-
-.footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 5px;
-}
-
-.footer-bottom p,
-.footer-bottom a {
-    font-size: 11px;
-    color: var(--muted);
-}
-
-.footer-bottom div {
-    display: flex;
-    gap: 25px;
-}
-
-
 /* =========================
    RESPONSIVE TABLET
 ========================= */
 
 @media (max-width: 900px) {
-
-    .navbar {
-        flex-wrap: wrap;
-        padding: 15px 0;
-    }
-
-    .navbar nav {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
 
     .hero {
         gap: 25px;
@@ -548,12 +427,7 @@ a {
         grid-template-columns: 1.5fr 1fr;
     }
 
-    .footer-content {
-        gap: 25px;
-    }
-
 }
-
 
 /* =========================
    RESPONSIVE MOBILE
@@ -561,22 +435,8 @@ a {
 
 @media (max-width: 650px) {
 
-    .container,
-    .navbar {
+    .container {
         width: 92%;
-    }
-
-    .navbar nav {
-        gap: 12px;
-    }
-
-    .navbar nav a {
-        font-size: 11px;
-    }
-
-    .nav-button {
-        padding: 8px 12px;
-        font-size: 11px;
     }
 
     .hero {
@@ -645,17 +505,6 @@ a {
 
     .cta-buttons {
         flex-wrap: wrap;
-    }
-
-    .footer-content {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
     }
 
 }

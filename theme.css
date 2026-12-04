@@ -1,3 +1,11 @@
+/* =====================================================
+   THEME.CSS — token warna untuk mode gelap & terang
+   Dimuat PERTAMA di setiap halaman (sebelum CSS halaman).
+   Mode aktif ditentukan atribut <html data-theme="dark|light">
+   yang diatur oleh site.js. Semua CSS halaman cukup memakai
+   var(--nama-token), tidak perlu menulis kode warna lagi.
+   ===================================================== */
+
 :root,
 :root[data-theme="dark"] {
     color-scheme: dark;
@@ -66,18 +74,6 @@ img {
 }
 
 /* =====================================================
-   WADAH TOMBOL DI HEADER (tombol tema + tombol Daftar)
-   ===================================================== */
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    justify-self: end;
-    flex-shrink: 0;
-}
-
-/* =====================================================
    TOMBOL SWITCH TEMA
    ===================================================== */
 
@@ -141,8 +137,7 @@ img {
     }
 }
 
-@media (max-width: 650px) {
-    .header-actions { gap: 8px; }
+@media (max-width: 520px) {
     .theme-toggle { width: 36px; height: 36px; }
 }
 

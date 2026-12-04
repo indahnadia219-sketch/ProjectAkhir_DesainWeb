@@ -4,8 +4,6 @@
   box-sizing: border-box;
 }
 
-
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -23,41 +21,6 @@ a { color: inherit; text-decoration: none; }
   margin-inline: auto;
 }
 
-.site-header {
-  width: min(1180px, calc(100% - 9%));
-  min-height: 76px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.brand {
-  display: flex;
-  flex-direction: column;
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1.05;
-  min-width: 120px;
-}
-
-.brand strong { color: var(--purple-hover); }
-
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 2vw, 28px);
-}
-
-.main-nav a, .footer-columns a {
-  color: var(--text-soft);
-  transition: color .2s ease;
-}
-
-.main-nav a { font-size: 12px; }
-.main-nav a:hover, .main-nav .active { color: var(--text); font-weight: 700; }
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -73,7 +36,6 @@ a { color: inherit; text-decoration: none; }
 .btn-primary:hover { background: var(--purple-hover); transform: translateY(-1px); color: #fff;}
 .btn-outline { border: 1px solid var(--border-strong); color: var(--text-soft); }
 .btn-outline:hover { border-color: var(--purple-hover); color: var(--text); }
-.header-cta { min-width: 140px; }
 
 .back-link {
   display: inline-flex;
@@ -84,9 +46,3 @@ a { color: inherit; text-decoration: none; }
   font-weight: 700;
 }
 .back-link span { font-size: 22px; line-height: 1; }
-
-/* Header responsif untuk layar kecil */
-@media (max-width: 650px) {
-  .site-header { flex-wrap: wrap; gap: 12px; }
-  .main-nav { order: 3; width: 100%; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
-}
