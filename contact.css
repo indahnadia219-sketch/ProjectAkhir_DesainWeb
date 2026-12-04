@@ -1,0 +1,123 @@
+/* CONTACT PAGE — Nexora Academy */
+:root {
+  --font: "DM Sans", Arial, sans-serif;
+  --heading-font: "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
+.container { width: min(1140px, calc(100% - 48px)); margin-inline: auto; }
+.button {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 21px;
+  border: 1px solid var(--purple);
+  background: var(--purple);
+  color: #fff;
+  font: 700 12px var(--font);
+  transition: background .2s, transform .2s;
+}
+.button:hover { background: var(--purple-hover); transform: translateY(-1px); color: #fff;}
+
+/* Contact heading and cards */
+.page-heading { text-align: center; padding-top: 69px; margin-bottom: 57px; }
+.page-heading h1 {
+  margin: 0 0 7px;
+  color: var(--text);
+  font: 800 29px/1.25 var(--heading-font);
+  letter-spacing: -.6px;
+}
+.page-heading p { margin: 0; color: var(--text-soft); font-size: 13px; }
+.contact-grid {
+  width: min(890px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 38px;
+}
+.contact-card {
+  min-height: 98px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 30px;
+  background: var(--panel);
+  border: 1px solid transparent;
+  transition: border-color .2s, transform .2s;
+}
+a.contact-card:hover { border-color: var(--purple); transform: translateY(-2px); }
+.icon-box {
+  width: 83px;
+  min-width: 83px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  padding-right: 24px;
+  border-right: 1px solid var(--purple-hover);
+}
+.icon-box svg {
+  width: 29px;
+  height: 29px;
+  fill: none;
+  stroke: var(--purple-hover);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.contact-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.contact-copy strong { color: var(--text); font-size: 13px; font-weight: 700; }
+.contact-copy > span { color: var(--text-soft); font-size: 13px; line-height: 1.25; }
+
+/* WhatsApp call to action */
+.contact-cta {
+  width: min(880px, 100%);
+  min-height: 256px;
+  margin: 66px auto 0;
+  padding: 36px 24px;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.contact-cta h2 { margin: 0 0 17px; font: 700 16px var(--heading-font); }
+.contact-cta p { margin: 0 0 29px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.whatsapp-button { min-width: 183px; min-height: 45px; }
+.whatsapp-button svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mini-icon { width: 13px; display: inline-block; color: var(--text-soft); text-align: center; }
+@media (max-width: 760px) {
+  .container { width: min(100% - 36px, 600px); }
+  .page-heading { padding-top: 48px; margin-bottom: 32px; }
+  .page-heading h1 { font-size: 25px; }
+  .page-heading p { font-size: 12px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 13px; }
+  .contact-card { min-height: 88px; padding: 13px 19px; }
+  .icon-box { width: 65px; min-width: 65px; height: 55px; padding-right: 18px; }
+  .icon-box svg { width: 26px; height: 26px; }
+  .contact-copy strong, .contact-copy > span { font-size: 12px; }
+  .contact-cta { min-height: 220px; margin-top: 38px; padding: 28px 18px; }
+  .contact-cta h2 { font-size: 15px; }
+  .contact-cta p { font-size: 11px; }
+  .desktop-only { display: none; }
+}

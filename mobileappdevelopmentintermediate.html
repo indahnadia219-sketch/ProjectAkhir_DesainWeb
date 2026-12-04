@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile App Development Intermediate | Nexora Academy</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="mobileappdevelopmentintermediate.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="site.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nx-header">
+  <div class="nx-header__inner">
+    <a class="nx-brand" href="index.html"><span>Nexora</span><strong>Academy</strong></a>
+
+    <nav class="nx-nav" id="nx-nav" aria-label="Navigasi utama">
+      <a href="index.html">Home</a>
+      <a href="kursus.html" aria-current="page">Kursus</a>
+      <a href="alur.html">Alur Belajar</a>
+      <a href="mentor.html">Mentor</a>
+      <a href="projek.html">Projek</a>
+      <a href="tentangkami.html">Tentang Kami</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+
+    <div class="nx-actions">
+      <button type="button" class="theme-toggle" aria-label="Ganti ke mode terang" title="Ganti ke mode terang">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="nx-cta" href="pendaftaran.html">Daftar Sekarang</a>
+      <button type="button" class="nx-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nx-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="breadcrumb"><span>←</span> Kursus</div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <h1>Mobile App Development<br>Intermediate</h1>
+          <p>
+            Tingkatkan kemampuanmu dari dasar menuju pengembangan aplikasi mobile
+            lintas platform yang responsif, terintegrasi API, dan siap rilis ke
+            Play Store maupun App Store.
+          </p>
+
+          <div class="course-tags">
+            <span>▥ Intermediate</span>
+            <span>◷ 10 Minggu</span>
+            <span>▣ 16 Modul</span>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="asset/mobile-app-intermediate.webp"
+               alt="Ilustrasi pembelajaran Mobile App Development">
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSE DETAILS -->
+    <section class="course-layout container">
+      <div class="main-content">
+        <section class="content-section about">
+          <h2>Tentang Kursus</h2>
+          <p>
+            Kursus Mobile App Development Intermediate dirancang untuk kamu yang
+            sudah memahami dasar pemrograman aplikasi. Kamu akan mempelajari
+            arsitektur aplikasi modern, manajemen state, integrasi API, hingga
+            publikasi ke Play Store dan App Store.
+          </p>
+        </section>
+
+        <section class="content-section learning">
+          <h2>Apa yang akan dipelajari?</h2>
+          <ul class="check-list">
+            <li>Memahami dan membangun antarmuka aplikasi yang responsif dan adaptif di berbagai ukuran layar (Android &amp; iOS) prinsip dasar desain grafis.</li>
+            <li>Menerapkan arsitektur bersih (<em>Clean Architecture</em>) dan manajemen state skala menengah.</li>
+            <li>Mengintegrasikan aplikasi dengan RESTful API, autentikasi pengguna, dan <em>push notification</em>.</li>
+            <li>Mengelola penyimpanan data lokal (<em>local database</em>) dan fitur <em>offline-first</em>.</li>
+            <li>Melakukan <em>debugging</em>, pengujian performa, serta <em>build &amp; deployment</em> ke Google Play Store / App Store.</li>
+          </ul>
+        </section>
+
+        <section class="content-section tools-section">
+          <h2>Tools</h2>
+          <div class="tools-list">
+            <div class="tool-card">
+              <div class="tool-logo dart-logo">◆</div>
+              <span>Dart</span>
+            </div>
+            <div class="tool-card">
+              <div class="tool-logo flutter-logo">◢</div>
+              <span>Flutter</span>
+            </div>
+            <div class="tool-card">
+              <div class="tool-logo sqlite-logo">▰</div>
+              <span>SQLite</span>
+            </div>
+            <div class="tool-card">
+              <div class="tool-logo github-logo">⌘</div>
+              <span>GitHub</span>
+            </div>
+            <div class="tool-card">
+              <div class="tool-logo postman-logo">➤</div>
+              <span>Postman</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section syllabus">
+          <h2>Materi Pembelajaran</h2>
+          <div class="syllabus-box">
+            <ol>
+              <li>Arsitektur Aplikasi Mobile &amp; Pemrograman Lanjutan</li>
+              <li>Responsivitas UI, Custom Widget &amp; Animasi Interaktif</li>
+              <li>Manajemen Lanjutan &amp; Deep Linking</li>
+              <li>State Management Skala Menengah (Bloc / Riverpod / Redux)</li>
+              <li>Konsumsi RESTful API, JSON Parsing &amp; Error Handling</li>
+              <li>Penyimpanan Lokal (SQLite) / Hive &amp; Sinkronisasi Offline</li>
+              <li>Autentikasi, Push Notification (Firebase) &amp; Akses Hardware (Kamera/GPS)</li>
+              <li>Proyek Akhir, Performance Profiling &amp; Deployment ke Store</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="content-section final-project">
+          <h2>Project Akhir</h2>
+          <div class="project-row">
+            <img src="asset/project-mobile-intermediate.webp"
+                 alt="Contoh proyek aplikasi mobile" loading="lazy" decoding="async">
+            <div>
+              <h3>Aplikasi On-Demand Delivery / E-Wallet Mobile App</h3>
+              <p>
+                Membangun aplikasi mobile lintas platform lengkap dengan fitur
+                autentikasi OTP, pelacakan lokasi secara <em>real-time</em>,
+                manajemen transaksi berbasis API, penyimpanan riwayat lokal,
+                serta notifikasi status pesanan.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <section class="side-card course-info">
+          <h3>Informasi Kursus</h3>
+          <div class="info-list">
+            <div><span><b>▥</b> Level</span><span>Intermediate</span></div>
+            <div><span><b>◷</b> Durasi</span><span>10 Minggu</span></div>
+            <div><span><b>▣</b> Jumlah Modul</span><span>16 Modul</span></div>
+            <div><span><b>◉</b> Metode Belajar</span><span>Video, Live Mentoring, Praktik, Projek</span></div>
+            <div><span><b>♙</b> Sertifikat</span><span>Ya, Bersertifikat</span></div>
+          </div>
+          <p class="price-label">Harga Kursus</p>
+          <p class="price">Rp 800.000</p>
+          <a class="button" href="pendaftaran.html">Daftar Sekarang</a>
+        </section>
+
+        <section class="side-card benefits">
+          <h3>Keunggulan Kursus</h3>
+          <div class="benefit-item">
+            <span class="benefit-icon">♧</span>
+            <p><strong>Kurikulum Berstandar Industri</strong><br>Materi disusun mengikuti tech stack pengembangan mobile yang banyak dicari perusahaan teknologi saat ini.</p>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-icon">▱</span>
+            <p><strong>Berbasis Studi Kasus Nyata</strong><br>Membangun aplikasi fungsional dari perancangan arsitektur hingga siap rilis.</p>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-icon">♧</span>
+            <p><strong>Code Review &amp; Mentor Praktisi</strong><br>Evaluasi langsung atas struktur kode dan performa aplikasimu oleh mentor berpengalaman.</p>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-icon">♙</span>
+            <p><strong>Sertifikat &amp; Portofolio Siap Kerja</strong><br>Bukti kompetensi teknis serta aplikasi nyata sebagai modal melamar posisi Mobile Developer.</p>
+          </div>
+        </section>
+
+        <section class="side-card suitable">
+          <h3>Kursus Cocok untuk Kamu :</h3>
+          <ul class="check-list">
+            <li>Sudah menguasai dasar pemrograman (Dart/JavaScript) dan pembuatan layout dasar aplikasi mobile.</li>
+            <li>Ingin naik level dari membuat tampilan statis menjadi aplikasi dinamis yang terhubung ke server.</li>
+            <li>Ingin membangun portofolio aplikasi mobile siap rilis untuk berkarier sebagai Mobile App Developer.</li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta container">
+      <h2>Siap Memulai Perjalanan Digitalmu?</h2>
+      <p>
+        Tingkatkan kemampuanmu dan mulai perjalanan menuju dunia digital.<br>
+        Pilih bidang yang ingin kamu pelajari dan mulai membangun portofolio profesional.
+      </p>
+      <div class="cta-buttons">
+        <a class="button" href="pendaftaran.html">Daftar Sekarang</a>
+        <a class="button button-outline" href="contact.html">Hubungi Kami</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="nx-footer">
+  <div class="nx-footer__inner">
+    <div class="nx-footer__grid">
+
+      <div class="nx-footer__about">
+        <a class="nx-brand" href="index.html"><span>Nexora</span><strong>Academy</strong></a>
+        <p>Bangun keterampilan digital dan wujudkan potensimu bersama Nexora Academy.</p>
+      </div>
+
+      <div class="nx-footer__col">
+        <p class="nx-footer__title">Navigasi</p>
+        <a href="index.html">Home</a>
+        <a href="kursus.html">Kursus</a>
+        <a href="alur.html">Alur Belajar</a>
+        <a href="mentor.html">Mentor</a>
+        <a href="projek.html">Projek</a>
+        <a href="tentangkami.html">Tentang Kami</a>
+        <a href="contact.html">Kontak</a>
+      </div>
+
+      <div class="nx-footer__col">
+        <p class="nx-footer__title">Program Kursus</p>
+        <a href="webdevelopmentbeginner.html">Web Development</a>
+        <a href="mobileappdevelopmentbeginner.html">Mobile App Development</a>
+        <a href="uiuxbeginner.html">UI/UX Design</a>
+        <a href="dataanalyticsbeginner.html">Data Analytics</a>
+        <a href="digitalmarketingbeginner.html">Digital Marketing</a>
+        <a href="graphicdesignbeginner.html">Graphic Design</a>
+      </div>
+
+      <div class="nx-footer__col nx-footer__contact">
+        <p class="nx-footer__title">Kontak</p>
+        <a href="mailto:hello@nexoraacademy.id">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          hello@nexoraacademy.id
+        </a>
+        <a href="https://wa.me/6281234567890">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          +62 812 3456 7890
+        </a>
+        <a href="https://instagram.com/nexora.academy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
+          nexora.academy
+        </a>
+      </div>
+
+    </div>
+
+    <div class="nx-footer__bottom">
+      <span>© 2026 Nexora Academy. All rights reserved.</span>
+      <div>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

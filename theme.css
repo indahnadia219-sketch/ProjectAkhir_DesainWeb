@@ -1,0 +1,153 @@
+/* =====================================================
+   THEME.CSS — token warna untuk mode gelap & terang
+   Dimuat PERTAMA di setiap halaman (sebelum CSS halaman).
+   Mode aktif ditentukan atribut <html data-theme="dark|light">
+   yang diatur oleh site.js. Semua CSS halaman cukup memakai
+   var(--nama-token), tidak perlu menulis kode warna lagi.
+   ===================================================== */
+
+:root,
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* permukaan */
+    --bg: #080914;
+    --panel: #141d2b;
+    --panel-soft: #101725;
+    --panel-raised: #1b2638;
+
+    /* garis */
+    --border: #232d3e;
+    --border-strong: #6b7385;
+
+    /* teks */
+    --text: #f7f7fb;
+    --text-soft: #d6d8e2;
+    --muted: #b9bbc6;
+    --faint: #8d93a3;
+
+    /* aksen (ungu merek) */
+    --purple: #8038ed;
+    --purple-hover: #8d4cf7;
+    --purple-accent: #a678ff;
+
+    /* form & status */
+    --input-bg: #dedede;
+    --input-text: #20212a;
+    --danger: #ff737d;
+    --success: #9fe3b1;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --bg: #eef0f7;
+    --panel: #ffffff;
+    --panel-soft: #f4f5fa;
+    --panel-raised: #e6e9f3;
+
+    --border: #d9deeb;
+    --border-strong: #aab1c6;
+
+    --text: #141a2e;
+    --text-soft: #2b3350;
+    --muted: #4a5270;
+    --faint: #5f667f;
+
+    --purple: #7838ed;
+    --purple-hover: #5b20c4;
+    --purple-accent: #6528d6;
+
+    --input-bg: #ffffff;
+    --input-text: #141a2e;
+    --danger: #c92a37;
+    --success: #17713f;
+}
+
+/* =====================================================
+   ATURAN DASAR BERSAMA
+   Gambar tidak boleh lebih lebar dari wadahnya
+   ===================================================== */
+
+img {
+    max-width: 100%;
+}
+
+/* =====================================================
+   TOMBOL SWITCH TEMA
+   ===================================================== */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    cursor: pointer;
+    transition: border-color .2s, color .2s, background-color .2s;
+}
+
+.theme-toggle:hover {
+    border-color: var(--purple);
+    color: var(--purple-accent);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--purple-accent);
+    outline-offset: 2px;
+}
+
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+/* mode gelap -> tampilkan ikon matahari (aksi: ke terang)
+   mode terang -> tampilkan ikon bulan (aksi: ke gelap)      */
+.theme-toggle .icon-moon { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+/* transisi halus hanya saat tombol ditekan (kelas dipasang sementara oleh site.js) */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+    transition: background-color .3s ease, color .3s ease,
+                border-color .3s ease, fill .3s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-transition,
+    .theme-transition *,
+    .theme-transition *::before,
+    .theme-transition *::after {
+        transition: none !important;
+    }
+}
+
+@media (max-width: 520px) {
+    .theme-toggle { width: 36px; height: 36px; }
+}
+
+/* =====================================================
+   PENYESUAIAN MODE TERANG
+   Chip logo tool memakai warna merek yang dirancang untuk latar gelap;
+   di mode terang warnanya digelapkan agar tetap terbaca.
+   ===================================================== */
+
+:root[data-theme="light"] .tool-icon.colab { color: #8a5200; }
+:root[data-theme="light"] .tool-icon.mysql { color: #0b6a94; }
+:root[data-theme="light"] .tool-icon.search { color: #1a5fd0; }
+:root[data-theme="light"] .adobe-ai { color: #a85a00; }

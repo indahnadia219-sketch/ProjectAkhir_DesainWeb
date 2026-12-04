@@ -1,0 +1,121 @@
+/* Nexora Academy - Mobile App Development Beginner */
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 14px;
+}
+a { color: inherit; text-decoration: none; }
+.container { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.btn {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 21px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+.btn-primary { background: var(--purple); border: 1px solid var(--purple); color: #fff; }
+.btn-primary:hover { background: var(--purple-hover); color: #fff;}
+.btn-outline { border: 1px solid var(--border-strong); color: var(--text); }
+.course-hero {
+  display: grid;
+  grid-template-columns: 1.25fr .85fr;
+  align-items: center;
+  gap: 60px;
+  padding-top: 20px;
+  min-height: 260px;
+}
+.back-link { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 12px; margin-bottom: 20px; }
+.back-link:first-letter { font-size: 20px; }
+.hero-copy h1 { font-size: clamp(30px, 3.3vw, 42px); line-height: 1.15; letter-spacing: -.8px; margin: 0 0 12px; }
+.hero-copy p { max-width: 570px; color: var(--muted); line-height: 1.6; margin: 0 0 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { background: var(--purple); color: #fff; padding: 5px 9px; font-size: 10px; font-weight: 700; }
+.hero-image { display: block; width: 100%; aspect-ratio: 1.72; object-fit: cover; border-radius: 16px; }
+.course-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .72fr); gap: clamp(55px, 11vw, 145px); align-items: start; padding-top: 18px; }
+.main-column { min-width: 0; }
+.content-section { margin-bottom: 28px; }
+.content-section h2 { font-size: 23px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.35px; }
+.content-section p { color: var(--muted); line-height: 1.42; margin: 0; text-align: justify; }
+.about { margin-bottom: 24px; }
+.learn { margin-bottom: 28px; }
+.check-list { list-style: none; padding: 0; margin: 14px 0 0; }
+.check-list li { position: relative; padding-left: 23px; color: var(--muted); line-height: 1.45; margin: 8px 0; }
+.check-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--purple-hover); font-size: 17px; font-weight: 800; }
+.tools-section { margin-bottom: 30px; }
+.tools { display: flex; gap: 10px; flex-wrap: wrap; }
+.tool { width: 68px; height: 63px; background: var(--panel); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.tool small { font-size: 9px; color: var(--muted); }
+.tool-logo { height: 31px; width: 31px; display: grid; place-items: center; font-weight: 800; font-size: 25px; }
+.flutter { color: #24c4f4; font-size: 31px; transform: skew(-15deg); }
+.dart { color: #20a9ef; font-size: 31px; }
+.firebase { color: #ffb51b; font-size: 30px; }
+.figma { display: flex; flex-wrap: wrap; width: 20px; height: 29px; gap: 0; }
+.figma i { width: 10px; height: 10px; display: block; background: #f24e1e; border-radius: 5px 0 0 5px; }
+.figma i:nth-child(2) { background: #ff7262; border-radius: 0 5px 5px 0; }
+.figma i:nth-child(3) { background: #a259ff; }
+.figma i:nth-child(4) { background: #1abcfe; border-radius: 0 5px 5px 0; }
+.figma i:nth-child(5) { background: #0acf83; border-radius: 5px 0 5px 5px; }
+.modules-section { margin-bottom: 26px; }
+.module-box { background: var(--panel); width: min(100%, 360px); padding: 15px 20px; }
+.module-box ol { margin: 0; padding-left: 0; list-style: none; color: var(--muted); font-size: 10px; line-height: 1.3; }
+.project-section { margin-bottom: 0; }
+.project { display: grid; grid-template-columns: 145px 1fr; gap: 10px; align-items: start; }
+.project img { width: 100%; aspect-ratio: 1.85; object-fit: cover; }
+.project h3 { margin: 1px 0 7px; font-size: 14px; }
+.project p { line-height: 1.35; }
+.sidebar { padding-top: 100px; display: flex; flex-direction: column; gap: 20px; }
+.side-card { background: var(--panel); padding: 19px 24px; }
+.side-card h3 { font-size: 16px; margin: 0 0 17px; }
+.info-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 9px; margin: 10px 0; color: var(--text-soft); }
+.info-row span:first-child { font-weight: 700; }
+.info-row b { color: var(--purple-hover); font-size: 14px; margin-right: 10px; }
+.course-info h4 { color: var(--purple-hover); margin: 23px 0 3px; font-size: 15px; }
+.price { display: block; font-size: 16px; margin-bottom: 12px; }
+.side-btn { min-height: 36px; }
+.advantages { padding-bottom: 20px; }
+.advantage { display: flex; align-items: flex-start; gap: 13px; margin: 13px 0; }
+.advantage > span { color: var(--purple-hover); font-size: 19px; width: 17px; }
+.advantage p { margin: 0; font-size: 10px; line-height: 1.35; }
+.advantage b, .advantage small { display: block; }
+.advantage small { color: var(--muted); font-size: 9px; margin-top: 2px; }
+.suitable { padding-bottom: 18px; }
+.suitable h3 { margin-bottom: 12px; }
+.compact { margin-top: 0; }
+.compact li { font-size: 10px; margin: 8px 0; line-height: 1.35; }
+.compact li::before { font-size: 15px; }
+.cta { text-align: center; padding-top: 92px; padding-bottom: 100px; }
+.cta h2 { font-size: 26px; margin: 0 0 12px; }
+.cta p { color: var(--muted); line-height: 1.5; margin: 0 0 22px; }
+.cta-actions { display: flex; justify-content: center; gap: 12px; }
+
+@media (max-width: 850px) {
+  .container { width: min(100% - 40px, 680px); }
+  .course-hero { grid-template-columns: 1fr  .9fr; gap: 25px; }
+  .course-layout { gap: 35px; grid-template-columns: minmax(0, 1.3fr) minmax(240px, .8fr); }
+  .sidebar { padding-top: 80px; }
+  .side-card { padding: 17px; }
+}
+@media (max-width: 620px) {
+  .container { width: calc(100% - 36px); }
+  .course-hero { grid-template-columns: 1fr; gap: 22px; padding-top: 18px; }
+  .hero-copy h1 { font-size: 32px; }
+  .hero-image { max-height: 230px; }
+  .course-layout { display: flex; flex-direction: column; gap: 28px; padding-top: 35px; }
+  .main-column, .sidebar { width: 100%; }
+  .sidebar { padding-top: 0; }
+  .content-section h2 { font-size: 22px; }
+  .project { grid-template-columns: 120px 1fr; }
+  .project h3 { font-size: 12px; }
+  .project p { font-size: 12px; }
+  .cta { padding-top: 65px; padding-bottom: 70px; }
+  .cta h2 { font-size: 23px; }
+  .cta p br { display: none; }
+}
