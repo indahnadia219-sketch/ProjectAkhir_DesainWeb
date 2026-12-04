@@ -1,11 +1,225 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mentor – Nexora Academy</title><script>try{document.documentElement.dataset.theme=localStorage.getItem("nx-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><header id="hdr"></header><main>
-<div class="wrap phero"><h1>Belajar Langsung dari Praktisi Berpengalaman</h1><p class="big">Dapatkan bimbingan dari mentor profesional di bidangnya yang siap membangun kamu memahami materi, mengerjakan proyek, dan mengembangkan karier di dunia digital</p><a class="btn" href="#mentor">Lihat Profil Mentor ⟶</a></div>
-<div class="wrap"><div class="g4" style="margin-top:56px"><div class="box"><span class="num">1</span><h3>Profesional</h3><p>Mentor berpengalaman di industri teknologi</p></div><div class="box"><span class="num">2</span><h3>Berorientasi Praktik</h3><p>Memberikan studi kasus dan proyek nyata</p></div><div class="box"><span class="num">3</span><h3>Interaktif</h3><p>Siap membantu dan berdiskusi langsung</p></div><div class="box"><span class="num">4</span><h3>Relevan dengan Industri</h3><p>Membagikan insight dan pengalaman karier</p></div></div></div>
-<section id="mentor"><div class="wrap"><h2>Kenali Para Mentor Kami</h2><p class="lead">Tim mentor Nexora Academy terdiri dari praktisi berpengalaman di berbagai bidang teknologi.</p><div class="chips" id="fc" style="margin-top:24px"></div><div class="g3" id="mg"></div></div></section>
-<section><div class="wrap cta"><h2>YUK! Gabung dan Belajar Bersama Mentor Terbaik!</h2><p>&nbsp;</p><div class="row"><a class="btn" href="pendaftaran.html">Daftar Sekarang</a></div></div></section></main><footer id="ftr"></footer><script src="data.js"></script><script>chrome("Mentor");
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kenali mentor profesional Nexora Academy.">
+  <title>Mentor | Nexora Academy</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="mentor.css">
+  <script src="site.js"></script>
+</head>
+<body>
 
-const M=[['Sophia Latjuba','Senior Digital Marketing at TechNova',['Digital Marketing','Marketing'],'5+ Tahun Pengalaman Mentor Digital Marketing',1],['Rizky Pratama','Senior Web Development at TechNova',['Web Development','Fullstack'],'5+ Tahun Pengalaman Mentor Web Development',3],['Jonathan Sterling','Senior Web Development at TechNova',['Web Development','Fullstack'],'15+ Tahun Pengalaman Mentor Web Development',3],['Fajar Nugraha','Lead UI/UX Designer at Creative Studio',['UI/UX Design','Interaction'],'4+ Tahun Pengalaman Mentor UI/UX Design',2],['Hendra Wijaya','Lead Mobile App Development at TechNova',['Mobile App Development','iOS Developer'],'3+ Tahun Pengalaman Mentor Mobile App Development',4],['Annisa Berliana','Senior Web Development at TechNova',['Web Development','Backend'],'5+ Tahun Pengalaman Mentor Web Development',3]];
-let mf=-1;
-$('#fc').innerHTML=['Semua',...F.map(f=>f[0])].map((n,i)=>`<button class="chip" data-i="${i-1}" aria-pressed="${i===0}">${n}</button>`).join('');
-function dm(){$('#mg').innerHTML=M.map((m,i)=>({m,i})).filter(x=>mf<0||x.m[4]===mf).map(({m,i})=>`<article class="mc">${ph('mentor-'+(i+1),260,'🧑‍💻')}<div class="in"><h3>${m[0]}</h3><p>${m[1]}</p><div class="tags">${m[2].map(t=>`<span class="tag">${t}</span>`).join('')}</div><p>${m[3]}</p></div></article>`).join('')||'<p class="empty">Belum ada mentor di bidang ini.</p>'}
-$$('#fc .chip').forEach(c=>c.onclick=()=>{mf=+c.dataset.i;$$('#fc .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));dm()});dm();</script></body></html>
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span>Nexora</span>
+    <strong>Academy</strong>
+  </a>
+
+  <button class="menu-toggle" aria-label="Buka navigasi"
+    aria-expanded="false">☰</button>
+
+  <nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="kursus.html">Kursus</a>
+    <a href="alur.html">Alur Belajar</a>
+    <a class="active" href="mentor.html">Mentor</a>
+    <a href="projek.html">Projek</a>
+    <a href="tentangkami.html">Tentang Kami</a>
+    <a href="contact.html">Kontak</a>
+  </nav>
+
+  <div class="header-actions">
+      <button type="button" class="theme-toggle" aria-label="Ganti ke mode terang" title="Ganti ke mode terang">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-nav" href="pendaftaran.html">Daftar Sekarang</a>
+    </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>
+        Belajar Langsung dari<br>
+        <span>Praktisi Berpengalaman</span>
+      </h1>
+
+      <p>
+        Dapatkan bimbingan dari mentor profesional di bidangnya
+        yang siap membantumu memahami materi, mengerjakan proyek,
+        dan mengembangkan karier di dunia digital.
+      </p>
+
+      <a class="btn hero-btn" href="mentor.html">
+        Lihat Profil Mentor <span>→</span>
+      </a>
+    </div>
+
+    <img class="hero-image"
+      src="asset/hero-mentor.webp"
+      alt="Mentor Nexora Academy berdiskusi bersama peserta">
+  </section>
+
+  <!-- KEUNGGULAN -->
+  <section class="qualities">
+    <article>
+      <h3>Profesional</h3>
+      <p>Mentor berpengalaman di industri teknologi</p>
+    </article>
+
+    <article>
+      <h3>Berorientasi Praktik</h3>
+      <p>Memberikan studi kasus dan proyek nyata</p>
+    </article>
+
+    <article>
+      <h3>Interaktif</h3>
+      <p>Siap membantu dan berdiskusi langsung</p>
+    </article>
+
+    <article>
+      <h3>Relevan dengan Industri</h3>
+      <p>Membagikan insight dan pengalaman karier</p>
+    </article>
+  </section>
+
+  <!-- DAFTAR MENTOR -->
+  <section class="mentor-section" id="daftar-mentor">
+
+    <div class="section-heading">
+      <h2>Kenali Para Mentor Kami</h2>
+      <p>
+        Pilih bidang kursus untuk mengenal mentor spesialis
+        yang siap membimbing perjalanan belajarmu.
+      </p>
+    </div>
+
+    <!-- FILTER KATEGORI -->
+    <div class="filters" role="group"
+      aria-label="Filter kategori mentor">
+
+      <button class="filter-btn active" data-filter="Semua">
+        Semua
+      </button>
+
+      <button class="filter-btn" data-filter="Web Development">
+        Web Development
+      </button>
+
+      <button class="filter-btn" data-filter="Web App Development">
+        Web App Development
+      </button>
+
+      <button class="filter-btn" data-filter="UI/UX Design">
+        UI/UX Design
+      </button>
+
+      <button class="filter-btn" data-filter="Data Analytics">
+        Data Analytics
+      </button>
+
+      <button class="filter-btn" data-filter="Digital Marketing">
+        Digital Marketing
+      </button>
+
+      <button class="filter-btn" data-filter="Graphic Design">
+        Graphic Design
+      </button>
+    </div>
+
+    <div class="mentor-summary">
+      <h3 id="category-title">Semua Mentor</h3>
+      <span id="mentor-count">18 Mentor</span>
+    </div>
+
+    <div class="mentor-grid" id="mentor-grid">
+      <!-- Kartu mentor dibuat otomatis oleh JavaScript -->
+    </div>
+
+    <p class="data-note">
+      * Nama, profil, dan pengalaman mentor merupakan data dummy
+      untuk kebutuhan contoh tampilan website Nexora Academy.
+    </p>
+
+  </section>
+
+  <!-- CTA -->
+  <section class="join-banner">
+    <img src="asset/alur-belajar-materi.webp"
+      alt="Peserta belajar dan mengembangkan proyek digital" loading="lazy" decoding="async">
+
+    <div class="join-copy">
+      <h2>
+        YUK! Gabung dan Belajar<br>
+        Bersama Mentor Terbaik!
+      </h2>
+
+      <a class="btn" href="pendaftaran.html">Daftar Sekarang</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+
+    <div>
+      <h3>Nexora Academy</h3>
+      <p>
+        Bangun keterampilan digital<br>
+        dan wujudkan potensimu<br>
+        bersama Nexora Academy.
+      </p>
+    </div>
+
+    <div>
+      <h3>Navigasi</h3>
+      <a href="index.html">Home</a>
+      <a href="kursus.html">Kursus</a>
+      <a href="alur.html">Alur Belajar</a>
+      <a href="mentor.html">Mentor</a>
+      <a href="projek.html">Projek</a>
+      <a href="tentangkami.html">Tentang Kami</a>
+    </div>
+
+    <div>
+      <h3>Program Kursus</h3>
+      <a href="webdevelopmentbeginner.html">Web Development</a>
+      <a href="mobileappdevelopmentbeginner.html">Mobile App Development</a>
+      <a href="uiuxbeginner.html">UI/UX Design</a>
+      <a href="dataanalyticsbeginner.html">Data Analytics</a>
+      <a href="digitalmarketingbeginner.html">Digital Marketing</a>
+      <a href="graphicdesignbeginner.html">Graphic Design</a>
+    </div>
+
+    <div>
+      <h3>Contact</h3>
+      <a href="mailto:hello@nexoraacademy.id">
+        ✉ hello@nexoraacademy.id
+      </a>
+      <a href="https://wa.me/6281234567890">
+        ☎ +62 812 3456 7890
+      </a>
+      <a href="https://instagram.com/nexora.academy">◎ nexora.academy</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Nexora Academy. All rights reserved.</span>
+    <div>
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="mentor.js"></script>
+</body>
+</html>
