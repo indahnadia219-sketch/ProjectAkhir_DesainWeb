@@ -1,3 +1,4 @@
+/* DETAIL KURSUS — FULL-STACK WEB DEVELOPMENT (ADVANCED) */
 * {
   margin: 0;
   padding: 0;
@@ -11,45 +12,429 @@ body {
   color: var(--text);
   font-family: "Inter", Arial, sans-serif;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 a { color: inherit; text-decoration: none; }
 
+main {
+  width: min(1140px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* BUTTONS */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 0 22px;
-  font-size: 12px;
+  min-height: 36px;
+  padding: 0 20px;
+  font-size: 11px;
   font-weight: 700;
+  border: 1px solid transparent;
   transition: .2s ease;
 }
 
-.btn-primary { background: var(--purple); color: #fff; }
-.btn-primary:hover { background: var(--purple-hover); transform: translateY(-2px); color: #fff;}
-.btn-outline { border: 1px solid var(--border-strong); color: var(--text); }
-.btn-outline:hover { border-color: var(--purple-hover); color: var(--purple-hover); }
-
-main {
-  width: min(92%, 1320px);
-  margin: 0 auto;
+.btn-primary {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--purple-hover);
+  transform: translateY(-1px);
+  color: #fff;
 }
 
-.back-link { margin: 16px 0 24px; font-size: 13px; font-weight: 700; }
-.back-link a { display: inline-flex; gap: 12px; align-items: center; }
-.back-link a:first-letter { font-size: 20px; }
+.btn-outline {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.btn-outline:hover {
+  background: var(--panel);
+  border-color: var(--purple-hover);
+  color: var(--text);
+}
+
+/* BACK LINK & HERO */
+.back-link {
+  padding-top: 22px;
+  margin-bottom: 14px;
+}
+.back-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
 
 .hero {
   display: grid;
-  grid-template-columns: 1.35fr .9fr;
+  grid-template-columns: 1.25fr .85fr;
   align-items: center;
-  gap: 60px;
-  margin: 18px 0 52px;
+  gap: 48px;
+  padding-bottom: 36px;
 }
 
 .hero-copy h1 {
-  font-size: clamp(34px, 3.4vw, 48px);
-  line-height: 1.13;
+  font-size: clamp(32px, 3.5vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.8px;
+  margin-bottom: 16px;
+}
+
+.hero-copy p {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+  max-width: 560px;
+  margin-bottom: 18px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--purple);
+  color: #fff;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hero-image {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+/* KONTEN UTAMA 2 KOLOM */
+.course-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, .85fr);
+  gap: 55px;
+  align-items: start;
+}
+
+.main-column { min-width: 0; }
+
+.content-section { margin-bottom: 30px; }
+
+.content-section h2 {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.4px;
+  margin-bottom: 10px;
+}
+
+.content-section p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* CHECKLIST */
+.check-list {
+  list-style: none;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  color: var(--purple-hover);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* TOOLS */
+.tools-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.tool {
+  width: 82px;
+  height: 76px;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.tool-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 11px;
+  color: #fff;
+  background: var(--purple);
+}
+.html-logo { background: #e34f26; }
+.css-logo { background: #1572b6; }
+.js-logo { background: #f7df1e; color: #111; }
+.react-logo { background: #20232a; color: #61dafb; font-size: 15px; }
+.node-logo { background: #339933; }
+.mysql-logo { background: #00758f; font-size: 8.5px; }
+.github-logo { background: #24292f; font-size: 14px; }
+.vscode-logo { background: #007acc; }
+
+.tool small {
+  font-size: 8.5px;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+/* MATERI PEMBELAJARAN (2 KOLOM RAPI AGAR TIDAK SEMPIT) */
+.module-box {
+  width: 100%;
+  background: var(--panel);
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 22px;
+}
+
+.module-box > div:last-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 22px;
+}
+
+.module-box p {
+  font-size: 10.5px;
+  line-height: 1.75;
+  color: var(--muted);
+  text-align: left;
+  margin: 0;
+}
+
+/* PROYEK AKHIR */
+.project {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.project img {
+  width: 165px;
+  height: 92px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.project h3 {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.project p {
+  font-size: 11.5px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* SIDEBAR KANAN (SEJAJAR DENGAN TENTANG KURSUS) */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 0;
+}
+
+.side-card {
+  background: var(--panel);
+  padding: 20px 24px 22px;
+}
+
+.side-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 10.5px;
+}
+
+.info-row span:first-child {
+  font-weight: 700;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+}
+
+.info-row span:first-child b {
+  display: inline-block;
+  width: 22px;
+  color: var(--purple-hover);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.info-row span:last-child {
+  color: var(--muted);
+  text-align: right;
+}
+
+.price-label {
+  color: var(--purple-hover);
+  font-size: 14px;
+  font-weight: 800;
+  margin-top: 16px;
+  margin-bottom: 2px;
+}
+
+.price {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.benefit-icon {
+  width: 18px;
+  color: var(--purple-hover);
+  font-size: 16px;
+  line-height: 1.1;
+  flex-shrink: 0;
+}
+
+.benefit h4 {
+  color: var(--text);
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.benefit p {
+  font-size: 9.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.suitable .check-list {
+  gap: 10px;
+  margin-top: 0;
+}
+
+.suitable .check-list li {
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+/* CTA BAWAH */
+.final-cta {
+  text-align: center;
+  padding-top: 56px;
+}
+
+.final-cta h2 {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.5px;
+  margin-bottom: 10px;
+}
+
+.final-cta p {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+.cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* RESPONSIF */
+@media (max-width: 900px) {
+  .course-layout {
+    gap: 28px;
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, .85fr);
+  }
+  .hero { gap: 25px; }
+  .module-box,
+  .module-box > div:last-child {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 680px) {
+  main { width: min(100% - 36px, 560px); }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-bottom: 26px;
+  }
+  .hero-image { height: 210px; }
+  .course-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .sidebar { gap: 16px; }
+  .project { align-items: flex-start; }
+  .project img {
+    width: 42%;
+    height: auto;
+    aspect-ratio: 1.8 / 1;
+  }
+  .final-cta { padding-top: 38px; }
+  .final-cta h2 { font-size: 21px; }
 }

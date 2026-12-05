@@ -84,7 +84,7 @@ a.contact-card:hover { border-color: var(--purple); transform: translateY(-2px);
 .contact-cta {
   width: min(880px, 100%);
   min-height: 256px;
-  margin: 66px auto 90px;
+  margin: 66px auto 0;
   padding: 36px 24px;
   background: var(--panel);
   display: flex;

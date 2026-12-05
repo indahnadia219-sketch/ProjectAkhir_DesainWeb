@@ -140,6 +140,17 @@
     outline-offset: 2px;
 }
 
+main {
+    display: flow-root;
+    padding-bottom: 90px;
+}
+
+@media (max-width: 650px) {
+    main {
+        padding-bottom: 65px;
+    }
+}
+
 /* =====================================================
    FOOTER
    ===================================================== */
@@ -311,3 +322,4 @@
         align-items: flex-start;
     }
 }
+
