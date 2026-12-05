@@ -1,12 +1,9 @@
-/* =========================
-   NEXORA ACADEMY
-   Mobile App Development Intermediate
-   ========================= */
+/* Nexora Academy - Mobile App Development Intermediate */
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 html {
@@ -14,9 +11,9 @@ html {
 }
 
 body {
-  font-family: "Inter", Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
+  font-family: 'Inter', Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -27,20 +24,519 @@ a {
 }
 
 .container {
-  width: min(1200px, 90%);
-  margin: 0 auto;
+  width: min(1120px, calc(100% - 64px));
+  margin-inline: auto;
 }
 
+/* BUTTONS (Mendukung .btn dan .button) */
+.btn,
 .button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
   min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0 21px;
-  background: var(--purple);
-  color: #fff;
   font-size: 12px;
   font-weight: 700;
-  border: 1px solid var(--purple);
   transition: 0.2s ease;
+  cursor: pointer;
 }
+
+.btn-primary,
+.button:not(.button-outline) {
+  background: var(--purple);
+  border: 1px solid var(--purple);
+  color: #fff;
+}
+
+.btn-primary:hover,
+.button:not(.button-outline):hover {
+  background: var(--purple-hover);
+  border-color: var(--purple-hover);
+  color: #fff;
+}
+
+.btn-outline,
+.button-outline {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.btn-outline:hover,
+.button-outline:hover {
+  border-color: var(--purple);
+  color: var(--purple-hover);
+}
+
+/* HERO */
+.course-hero,
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.course-hero,
+.hero {
+  padding-top: 20px;
+  min-height: 260px;
+}
+
+.back-link,
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+}
+
+.back-link:first-letter,
+.breadcrumb span:first-child {
+  font-size: 20px;
+}
+
+.hero-copy h1 {
+  font-size: clamp(30px, 3.3vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+  margin: 0 0 12px;
+}
+
+.hero-copy p {
+  max-width: 570px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+
+.tags,
+.course-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags span,
+.course-tags span {
+  background: var(--purple);
+  color: #fff;
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+img.hero-image,
+.hero-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.72;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* MAIN LAYOUT */
+.course-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.72fr);
+  gap: clamp(55px, 11vw, 145px);
+  align-items: start;
+  padding-top: 30px;
+}
+
+.main-column,
+.main-content {
+  min-width: 0;
+}
+
+.content-section {
+  margin-bottom: 28px;
+}
+
+.content-section h2 {
+  font-size: 23px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.35px;
+}
+
+.content-section p {
+  color: var(--muted);
+  line-height: 1.42;
+  margin: 0;
+  text-align: justify;
+}
+
+.about { margin-bottom: 30px; }
+.learn, .learning { margin-bottom: 28px; }
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 23px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 8px 0;
+}
+
+.check-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--purple-hover);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* TOOLS */
+.tools-section { margin-bottom: 30px; }
+
+.tools,
+.tools-list {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tool,
+.tool-card {
+  width: 68px;
+  height: 63px;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.tool small,
+.tool-card span,
+.tool-card small {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.tool-logo {
+  height: 31px;
+  width: 31px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 25px;
+}
+
+.flutter, .flutter-logo { color: #24c4f4; font-size: 28px; }
+.dart, .dart-logo { color: #20a9ef; font-size: 28px; }
+.sqlite, .sqlite-logo { color: #38bdf8; font-size: 25px; }
+.github, .github-logo { color: var(--text); font-size: 25px; }
+.postman, .postman-logo { color: #ff6c37; font-size: 25px; }
+
+/* MATERI PEMBELAJARAN */
+.modules-section,
+.syllabus {
+  margin-bottom: 30px;
+}
+
+.module-box,
+.syllabus-box {
+  background: var(--panel);
+  width: min(100%, 360px);
+  padding: 15px 20px;
+}
+
+.module-box ol,
+.syllabus-box ol {
+  margin: 0;
+  padding-left: 14px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.module-box ol {
+  padding-left: 0;
+  list-style: none;
+  line-height: 1.35;
+}
+
+/* PROJECT AKHIR */
+.project-section,
+.final-project {
+  margin-bottom: 0;
+}
+
+.project,
+.project-row {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.project img,
+.project-row img {
+  width: 100%;
+  aspect-ratio: 1.85;
+  object-fit: cover;
+}
+
+.project h3,
+.project-row h3 {
+  margin: 1px 0 7px;
+  font-size: 14px;
+}
+
+.project p,
+.project-row p {
+  line-height: 1.4;
+  font-size: 12px;
+  text-align: left;
+}
+
+/* SIDEBAR */
+.sidebar {
+  padding-top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.side-card {
+  background: var(--panel);
+  padding: 19px 24px;
+}
+
+.side-card h3 {
+  font-size: 16px;
+  margin: 0 0 17px;
+}
+
+.info-row,
+.info-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 9px;
+  margin: 10px 0;
+  color: var(--text-soft);
+}
+
+.info-row span:first-child,
+.info-list > div span:first-child {
+  font-weight: 700;
+}
+
+.info-row b,
+.info-list b {
+  color: var(--purple-hover);
+  font-size: 14px;
+  margin-right: 10px;
+}
+
+.course-info h4,
+.price-label {
+  color: var(--purple-hover);
+  margin: 23px 0 3px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.price {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.side-btn,
+.course-info .button,
+.course-info .btn {
+  min-height: 36px;
+  width: 100%;
+}
+
+.advantages,
+.benefits {
+  padding-bottom: 20px;
+}
+
+.advantage,
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 13px 0;
+}
+
+.advantage > span,
+.benefit-icon {
+  color: var(--purple-hover);
+  font-size: 19px;
+  width: 17px;
+  flex-shrink: 0;
+}
+
+.advantage p,
+.benefit-item p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.advantage b,
+.benefit-item strong {
+  display: block;
+  color: var(--text);
+  font-size: 10px;
+  margin-bottom: 2px;
+}
+
+.advantage small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 2px;
+}
+
+.suitable {
+  padding-bottom: 18px;
+}
+
+.suitable h3 {
+  margin-bottom: 12px;
+}
+
+.suitable .check-list,
+.compact {
+  margin-top: 0;
+}
+
+.suitable .check-list li,
+.compact li {
+  font-size: 10px;
+  margin: 8px 0;
+  line-height: 1.35;
+}
+
+.suitable .check-list li::before,
+.compact li::before {
+  font-size: 15px;
+}
+
+/* CALL TO ACTION (BAWAH) */
+.cta {
+  text-align: center;
+  padding-top: 92px;
+  padding-bottom: 100px;
+}
+
+.cta h2 {
+  font-size: 26px;
+  margin: 0 0 12px;
+}
+
+.cta p {
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 0 22px;
+}
+
+.cta-actions,
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+  .container { width: min(100% - 40px, 680px); }
+  .course-hero, .hero-content { grid-template-columns: 1fr 0.9fr; gap: 25px; }
+  .course-layout { gap: 35px; grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.8fr); }
+  .sidebar { padding-top: 80px; }
+  .side-card { padding: 17px; }
+}
+
+@media (max-width: 620px) {
+  .container { width: calc(100% - 36px); }
+  .course-hero, .hero-content { grid-template-columns: 1fr; gap: 22px; padding-top: 18px; }
+  .hero-copy h1 { font-size: 32px; }
+  img.hero-image, .hero-image img { max-height: 230px; }
+  .course-layout { display: flex; flex-direction: column; gap: 28px; padding-top: 35px; }
+  .main-column, .main-content, .sidebar { width: 100%; }
+  .sidebar { padding-top: 0; }
+  .content-section h2 { font-size: 22px; }
+  .project, .project-row { grid-template-columns: 120px 1fr; }
+  .project h3, .project-row h3 { font-size: 12px; }
+  .project p, .project-row p { font-size: 12px; }
+  .cta { padding-top: 65px; padding-bottom: 70px; }
+  .cta h2 { font-size: 23px; }
+  .cta p br { display: none; }
+}
+
+/* === PATCH PERAPIAN HERO & SIDEBAR === */
+
+/* 1. Buat breadcrumb berada tepat di atas judul (bukan di samping kiri) */
+.hero.container {
+  display: block;
+}
+
+.hero .breadcrumb {
+  display: inline-flex;
+  margin-bottom: 14px;
+}
+
+/* 2. Seragamkan tinggi & ukuran ketiga badge tag ungu */
+.course-tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--purple);
+  color: #fff;
+  padding: 5px 10px;
+  font-size: 10px !important;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* 3. Paksa kartu Informasi Kursus tersusun vertikal (menimpa .info-list bawaan layout.css) */
+.side-card.course-info {
+  display: block !important;
+}
+
+.side-card.course-info .info-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+
+.side-card.course-info .info-list > div {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100%;
+  margin: 0 !important;
+  font-size: 10px !important;
+}
+
+.side-card.course-info .info-list > div span:last-child {
+  text-align: right;
+  max-width: 55%;
+}
+

@@ -67,7 +67,7 @@ a{color:inherit;text-decoration:none}
 .cta-section p{margin:0 0 20px;color:var(--muted);font-size:11px;line-height:1.5}
 .cta-actions{display:flex;justify-content:center;gap:12px}
 .button-outline{background:transparent;border-color:var(--border-strong); color: var(--text); }
-.button-outline:hover{background:var(--panel);border-color:var(--purple-hover)}
+.button-outline:hover,.button-outline:focus,.button-outline:active{background:var(--panel);border-color:var(--purple-hover);color:var(--text)}
 @media(max-width:900px){
  .course-layout{gap:28px;grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr)}
  .hero-grid{gap:25px}
