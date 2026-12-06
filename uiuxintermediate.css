@@ -1,6 +1,6 @@
 /* =========================================================
    DETAIL KURSUS — UI/UX DESIGN & PROTOTYPING (INTERMEDIATE)
-   (Layout Standar Digital Marketing Advanced)
+   (Standar Nexora Academy - Referensi Creative Design)
 ========================================================= */
 * {
     box-sizing: border-box;
@@ -14,7 +14,7 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: 'Inter', Arial, sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
     line-height: 1.5;
 }
@@ -30,42 +30,60 @@ a {
     margin-inline: auto;
 }
 
-/* BUTTONS */
+/* =========================
+   BUTTONS
+========================= */
 .btn {
     display: inline-block;
     padding: 11px 22px;
+    min-width: 145px;
     font-size: 12px;
     font-weight: 700;
     text-align: center;
     transition: 0.3s;
+    cursor: pointer;
 }
 
 .btn-primary {
     background: var(--purple);
     border: 1px solid var(--purple);
     color: #fff;
-    min-width: 145px;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-primary:active,
+.btn-primary:focus {
     background: var(--purple-hover);
     border-color: var(--purple-hover);
     transform: translateY(-2px);
     color: #fff;
 }
 
+section.closing#daftar .closing-actions a.btn.btn-outline,
+a.btn.btn-outline,
 .btn-outline {
-    background: transparent;
-    border: 1px solid var(--border-strong);
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 1px solid var(--border-strong) !important;
     padding: 10px 23px;
     font-weight: 600;
-    color: var(--text);
+    color: var(--text) !important;
 }
 
-.btn-outline:hover {
-    background: var(--text);
-    border-color: var(--text);
-    color: var(--bg);
+section.closing#daftar .closing-actions a.btn.btn-outline:hover,
+section.closing#daftar .closing-actions a.btn.btn-outline:active,
+section.closing#daftar .closing-actions a.btn.btn-outline:focus,
+a.btn.btn-outline:hover,
+a.btn.btn-outline:active,
+a.btn.btn-outline:focus,
+.btn-outline:hover,
+.btn-outline:active,
+.btn-outline:focus {
+    background: rgba(255, 255, 255, 0.65) !important;
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    border-color: var(--text) !important;
+    color: var(--text) !important;
+    transform: translateY(-2px);
 }
 
 /* =========================
@@ -77,6 +95,7 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    color: var(--text);
     padding-top: 15px;
     margin-bottom: 25px;
 }
@@ -117,6 +136,9 @@ a {
 }
 
 .meta-list span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     background: var(--purple);
     padding: 5px 9px;
     font-size: 10px;
@@ -299,7 +321,7 @@ a {
 }
 
 /* =========================
-   SIDEBAR
+   SIDEBAR (UKURAN SAMA PERSIS REFERENSI)
 ========================= */
 .sidebar {
     display: flex;
@@ -323,12 +345,15 @@ a {
     gap: 10px;
     margin-bottom: 12px;
     font-size: 10px;
+    color: var(--muted);
 }
 
-.info-row span {
+.info-row i {
     color: var(--purple);
-    font-size: 15px;
-    min-width: 16px;
+    font-size: 14px;
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
 }
 
 .info-row b {
@@ -361,7 +386,7 @@ a {
    ADVANTAGES
 ========================= */
 .benefits {
-    padding: 18px;
+    padding: 17px;
 }
 
 .benefits h3 {
@@ -379,11 +404,12 @@ a {
     margin-bottom: 0;
 }
 
-.benefit-item > span {
+.benefit-item > i {
     color: var(--purple);
-    font-size: 20px;
+    font-size: 18px;
     min-width: 23px;
-    line-height: 1;
+    text-align: center;
+    margin-top: 2px;
 }
 
 .benefit-item p {
@@ -419,6 +445,10 @@ a {
     font-size: 10px;
     margin-bottom: 13px;
     padding-left: 23px;
+}
+
+.check-list.compact li:last-child {
+    margin-bottom: 0;
 }
 
 /* =========================
@@ -543,6 +573,26 @@ a {
     .sidebar {
         gap: 22px;
         margin-top: 10px;
+    }
+
+    .side-card h3 {
+        font-size: 17px;
+    }
+
+    .info-row {
+        font-size: 11px;
+    }
+
+    .benefit-item b {
+        font-size: 12px;
+    }
+
+    .benefit-item small {
+        font-size: 11px;
+    }
+
+    .check-list.compact li {
+        font-size: 11px;
     }
 
     .closing {

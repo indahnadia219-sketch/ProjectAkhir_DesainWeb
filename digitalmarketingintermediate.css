@@ -1,6 +1,6 @@
 /* =========================================================
    DETAIL KURSUS — DIGITAL MARKETING STRATEGY (INTERMEDIATE)
-   (Layout Standar Digital Marketing Advanced)
+   (Standar Nexora Academy - Referensi Creative Design)
 ========================================================= */
 * {
     box-sizing: border-box;
@@ -14,7 +14,7 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: 'Inter', Arial, sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
     line-height: 1.5;
 }
@@ -30,8 +30,10 @@ a {
     margin-inline: auto;
 }
 
-/* BUTTONS */
-.button {
+/* =========================
+   BUTTONS
+========================= */
+.button:not(.button-outline) {
     background: var(--purple);
     border: 1px solid var(--purple);
     color: #fff;
@@ -42,29 +44,49 @@ a {
     font-weight: 700;
     text-align: center;
     transition: 0.3s;
+    cursor: pointer;
 }
 
-.button:hover {
+.button:not(.button-outline):hover,
+.button:not(.button-outline):active,
+.button:not(.button-outline):focus {
     background: var(--purple-hover);
     border-color: var(--purple-hover);
     transform: translateY(-2px);
     color: #fff;
 }
 
-.button-outline {
-    background: transparent;
-    border: 1px solid var(--border-strong);
+section.cta-section.container .cta-actions a.button.button-outline,
+a.button.button-outline,
+.button.button-outline {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 1px solid var(--border-strong) !important;
     padding: 10px 23px;
-    min-width: auto;
+    min-width: 145px;
+    display: inline-block;
     font-size: 12px;
     font-weight: 600;
-    color: var(--text);
+    text-align: center;
+    color: var(--text) !important;
+    transition: 0.3s;
+    cursor: pointer;
 }
 
-.button-outline:hover {
-    background: var(--text);
-    border-color: var(--text);
-    color: var(--bg);
+section.cta-section.container .cta-actions a.button.button-outline:hover,
+section.cta-section.container .cta-actions a.button.button-outline:active,
+section.cta-section.container .cta-actions a.button.button-outline:focus,
+a.button.button-outline:hover,
+a.button.button-outline:active,
+a.button.button-outline:focus,
+.button.button-outline:hover,
+.button.button-outline:active,
+.button.button-outline:focus {
+    background: rgba(255, 255, 255, 0.65) !important;
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    border-color: var(--text) !important;
+    color: var(--text) !important;
+    transform: translateY(-2px);
 }
 
 /* =========================
@@ -75,11 +97,16 @@ a {
 }
 
 .back-link {
+    position: relative;
+    z-index: 5;
+    pointer-events: auto;
+    cursor: pointer;
     font-size: 13px;
     font-weight: 600;
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    color: var(--text);
     margin-bottom: 25px;
 }
 
@@ -119,6 +146,9 @@ a {
 }
 
 .course-tags span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     background: var(--purple);
     padding: 5px 9px;
     font-size: 10px;
@@ -303,7 +333,7 @@ a {
 }
 
 /* =========================
-   SIDEBAR
+   SIDEBAR (UKURAN SAMA PERSIS REFERENSI)
 ========================= */
 .course-sidebar {
     display: flex;
@@ -327,34 +357,35 @@ a {
 
 .info-list div {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 10px;
     margin-bottom: 12px;
-}
-
-.info-list dt,
-.info-list dd {
     font-size: 10px;
-    margin: 0;
+    color: var(--muted);
 }
 
 .info-list dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-weight: 600;
     color: var(--text);
     white-space: nowrap;
+    margin: 0;
 }
 
-.info-list dt span {
-    display: inline-block;
+.info-list dt i {
     color: var(--purple);
-    font-size: 15px;
-    margin-right: 10px;
+    font-size: 14px;
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
 }
 
 .info-list dd {
-    color: var(--muted);
+    margin: 0 0 0 auto;
     text-align: right;
+    color: var(--muted);
 }
 
 .price-label {
@@ -374,7 +405,7 @@ a {
    ADVANTAGES
 ========================= */
 .advantages {
-    padding: 18px;
+    padding: 17px;
 }
 
 .advantages h2 {
@@ -392,11 +423,12 @@ a {
     margin-bottom: 0;
 }
 
-.feature-icon {
+.feature > i {
     color: var(--purple);
-    font-size: 20px;
+    font-size: 18px;
     min-width: 23px;
-    line-height: 1;
+    text-align: center;
+    margin-top: 2px;
 }
 
 .feature p {
@@ -428,6 +460,10 @@ a {
     font-size: 10px;
     margin-bottom: 13px;
     padding-left: 23px;
+}
+
+.check-list.compact li:last-child {
+    margin-bottom: 0;
 }
 
 /* =========================
@@ -557,6 +593,26 @@ a {
         margin-top: 10px;
     }
 
+    .sidebar-card h2 {
+        font-size: 17px;
+    }
+
+    .info-list div {
+        font-size: 11px;
+    }
+
+    .feature strong {
+        font-size: 12px;
+    }
+
+    .feature p {
+        font-size: 11px;
+    }
+
+    .suitable .check-list li {
+        font-size: 11px;
+    }
+
     .cta-section {
         padding: 56px 5px 48px;
     }
@@ -572,13 +628,4 @@ a {
     .cta-actions {
         gap: 10px;
     }
-}
-
-
-/* FIX: pastikan tautan kembali ke daftar kursus dapat diklik */
-.back-link {
-    position: relative;
-    z-index: 5;
-    pointer-events: auto;
-    cursor: pointer;
 }

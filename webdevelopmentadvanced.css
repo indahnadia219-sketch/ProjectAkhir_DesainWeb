@@ -33,7 +33,13 @@ main {
 /* =========================
    BUTTONS
 ========================= */
-.btn {
+.btn.btn-primary,
+.btn:not(.btn-outline) {
+    background: var(--purple);
+    border: 1px solid var(--purple);
+    color: #fff;
+    padding: 11px 22px;
+    min-width: 145px;
     display: inline-block;
     font-size: 12px;
     font-weight: 700;
@@ -42,39 +48,55 @@ main {
     cursor: pointer;
 }
 
-.btn-primary {
-    background: var(--purple);
-    border: 1px solid var(--purple);
-    color: #fff;
-    padding: 11px 22px;
-    min-width: 145px;
-}
-
-.btn-primary:hover {
+.btn.btn-primary:hover,
+.btn.btn-primary:active,
+.btn.btn-primary:focus,
+.btn:not(.btn-outline):hover {
     background: var(--purple-hover);
     border-color: var(--purple-hover);
     transform: translateY(-2px);
     color: #fff;
 }
 
-.btn-outline {
-    border: 1px solid var(--border-strong);
+main section.final-cta#daftar .cta-actions a.btn.btn-outline,
+a.btn.btn-outline,
+.btn.btn-outline {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 1px solid var(--border-strong) !important;
     padding: 10px 23px;
+    min-width: 145px;
+    display: inline-block;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--text);
+    text-align: center;
+    color: var(--text) !important;
+    transition: 0.3s;
+    cursor: pointer;
 }
 
-.btn-outline:hover {
-    background: var(--text);
-    color: var(--bg);
+main section.final-cta#daftar .cta-actions a.btn.btn-outline:hover,
+main section.final-cta#daftar .cta-actions a.btn.btn-outline:active,
+main section.final-cta#daftar .cta-actions a.btn.btn-outline:focus,
+a.btn.btn-outline:hover,
+a.btn.btn-outline:active,
+a.btn.btn-outline:focus,
+.btn.btn-outline:hover,
+.btn.btn-outline:active,
+.btn.btn-outline:focus {
+    background: rgba(255, 255, 255, 0.65) !important;
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    border-color: var(--text) !important;
+    color: var(--text) !important;
+    transform: translateY(-2px);
 }
 
 /* =========================
    BACK LINK & HERO
 ========================= */
 .back-link {
-    padding-top: 15px;
-    margin-bottom: 18px;
+    padding-top: 28px;
+    margin-bottom: 22px;
 }
 
 .back-link a {
@@ -88,7 +110,7 @@ main {
 section.hero {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
-    gap: 45px;
+    gap: 50px;
     align-items: center;
 }
 
@@ -96,14 +118,14 @@ section.hero {
     font-size: clamp(30px, 3.2vw, 42px);
     line-height: 1.2;
     font-weight: 800;
-    margin: 0 0 12px;
+    margin: 0 0 14px;
 }
 
 .hero-copy p {
     color: var(--muted);
     font-size: 14px;
     max-width: 650px;
-    margin: 0 0 17px;
+    margin: 0 0 20px;
 }
 
 .hero-image {
@@ -136,7 +158,9 @@ section.course-layout {
     grid-template-columns: 1.85fr 0.95fr;
     gap: 65px;
     align-items: start;
-    margin-top: 85px;
+    margin-top: 85px !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
 }
 
 .main-column {
@@ -144,17 +168,18 @@ section.course-layout {
 }
 
 .main-column > .content-section {
-    margin-bottom: 35px;
+    margin-top: 0 !important;
+    margin-bottom: 48px !important;
 }
 
 .main-column > .content-section:last-child {
-    margin-bottom: 0;
+    margin-bottom: 0 !important;
 }
 
 .main-column h2 {
     font-size: 27px;
     font-weight: 700;
-    margin: 0 0 12px;
+    margin: 0 0 16px;
 }
 
 .about p {
@@ -162,16 +187,12 @@ section.course-layout {
     color: var(--muted);
     font-size: 14px;
     text-align: justify;
-    line-height: 1.45;
+    line-height: 1.55;
 }
 
 /* =========================
    CHECK LIST (LEARN & SUITABLE)
 ========================= */
-.learn {
-    margin-top: 25px;
-}
-
 .check-list {
     list-style: none;
     margin: 0;
@@ -181,7 +202,7 @@ section.course-layout {
 .check-list li {
     position: relative;
     padding-left: 28px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     color: var(--muted);
     font-size: 13px;
 }
@@ -199,14 +220,10 @@ section.course-layout {
 /* =========================
    TOOLS
 ========================= */
-.tools-section {
-    margin-top: 45px;
-}
-
 .tools-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
+    gap: 12px;
 }
 
 .tool {
@@ -217,7 +234,7 @@ section.course-layout {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 10px 5px;
+    padding: 12px 6px;
     transition: 0.3s;
 }
 
@@ -244,53 +261,43 @@ section.course-layout {
 
 .html-logo   { color: #e34f26; }
 .css-logo    { color: #1572b6; }
-.js-logo     { color: #f7df1e; }
+.js-logo     { color: #f7df1e; font-size: 22px; }
 .react-logo  { color: #61dafb; }
-.node-logo   { color: #68a063; }
-.mysql-logo  { color: #00758f; font-size: 18px; }
+.node-logo   { color: #339933; font-size: 22px; }
+.mysql-logo  { color: #00758f; font-size: 16px; }
 .github-logo { color: var(--text); }
-.vscode-logo { color: #007acc; }
+.vscode-logo { color: #007acc; font-size: 22px; }
 
 /* =========================
    MATERI PEMBELAJARAN (20 MODUL)
 ========================= */
-.modules-section {
-    margin-top: 35px;
-}
-
 .module-box {
     background: var(--panel);
-    padding: 22px 18px;
+    padding: 25px 20px;
+    max-width: 720px;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 4px 24px;
+    gap: 16px 24px;
     color: var(--muted);
     font-size: 11px;
-    line-height: 1.75;
-}
-
-.module-box > div:last-child {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 4px 24px;
+    line-height: 1.85;
 }
 
 .module-box p {
-    margin: 0 0 4px;
+    margin: 0 0 5px;
+}
+
+.module-box p:last-child {
+    margin-bottom: 0;
 }
 
 /* =========================
    PROYEK AKHIR
 ========================= */
-.project-section {
-    margin-top: 30px;
-}
-
 .project {
     display: flex;
     align-items: flex-start;
-    gap: 17px;
+    gap: 20px;
 }
 
 .project img {
@@ -309,28 +316,28 @@ section.course-layout {
     margin: 0;
     color: var(--muted);
     font-size: 13px;
-    line-height: 1.45;
+    line-height: 1.5;
     text-align: justify;
 }
 
 /* =========================
-   SIDEBAR (COMPACT)
+   SIDEBAR
 ========================= */
 aside.sidebar {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 24px !important;
 }
 
 aside.sidebar .side-card {
     background: var(--panel);
-    padding: 15px;
+    padding: 18px !important;
+    margin: 0 !important;
 }
 
 aside.sidebar .side-card h3 {
     font-size: 16px;
-    margin: 0 0 13px;
-    line-height: 1.3;
+    margin: 0 0 14px;
 }
 
 aside.sidebar .info-row {
@@ -338,7 +345,7 @@ aside.sidebar .info-row {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 9px;
+    margin-bottom: 10px !important;
     font-size: 10px;
     color: var(--muted);
 }
@@ -350,8 +357,9 @@ aside.sidebar .info-row span:first-child {
 }
 
 aside.sidebar .info-row span:first-child b {
+    color: var(--purple) !important;
     font-weight: 400;
-    margin-right: 4px;
+    margin-right: 5px;
 }
 
 aside.sidebar .info-row span:last-child {
@@ -359,20 +367,16 @@ aside.sidebar .info-row span:last-child {
 }
 
 aside.sidebar .price-label {
-    margin-top: 15px;
+    margin: 16px 0 4px;
     color: var(--purple);
     font-size: 15px;
     font-weight: 700;
 }
 
 aside.sidebar .price {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 700;
-    margin: 2px 0 10px;
-}
-
-aside.sidebar .register-btn {
-    width: auto;
+    margin: 0 0 12px;
 }
 
 /* =========================
@@ -380,8 +384,8 @@ aside.sidebar .register-btn {
 ========================= */
 aside.sidebar .benefit {
     display: flex;
-    gap: 11px;
-    margin-bottom: 11px;
+    gap: 12px;
+    margin-bottom: 12px;
 }
 
 aside.sidebar .benefit:last-child {
@@ -396,14 +400,15 @@ aside.sidebar .benefit-icon {
 
 aside.sidebar .benefit h4 {
     font-size: 11px;
-    margin: 0 0 2px;
+    color: var(--text);
+    margin: 0 0 3px;
 }
 
 aside.sidebar .benefit p {
     margin: 0;
     color: var(--muted);
     font-size: 10px;
-    line-height: 1.35;
+    line-height: 1.4;
 }
 
 /* =========================
@@ -411,9 +416,9 @@ aside.sidebar .benefit p {
 ========================= */
 aside.sidebar .suitable .check-list li {
     font-size: 10px;
-    margin-bottom: 9px;
+    margin-bottom: 10px;
     padding-left: 20px;
-    line-height: 1.35;
+    line-height: 1.4;
 }
 
 aside.sidebar .suitable .check-list li:last-child {
@@ -421,30 +426,33 @@ aside.sidebar .suitable .check-list li:last-child {
 }
 
 /* =========================
-   FINAL CTA
+   FINAL CTA (CENTERED BEFORE FOOTER)
 ========================= */
-section.final-cta {
+main section.final-cta#daftar {
     text-align: center;
-    padding: 100px 15px 64px;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 85px !important;
+    padding-bottom: 90px !important;
 }
 
-section.final-cta h2 {
+main section.final-cta#daftar h2 {
     font-size: 30px;
-    margin: 0 0 13px;
+    margin: 0 0 14px;
 }
 
-section.final-cta p {
+main section.final-cta#daftar p {
     margin: 0;
     color: var(--muted);
     font-size: 13px;
     line-height: 1.7;
 }
 
-section.final-cta .cta-actions {
+main section.final-cta#daftar .cta-actions {
     display: flex;
     justify-content: center;
     gap: 20px;
-    margin-top: 28px;
+    margin-top: 30px;
     flex-wrap: wrap;
 }
 
@@ -453,12 +461,12 @@ section.final-cta .cta-actions {
 ========================= */
 @media (max-width: 900px) {
     section.course-layout {
-        gap: 25px;
+        gap: 28px !important;
         grid-template-columns: 1.5fr 1fr;
     }
 
     section.hero {
-        gap: 25px;
+        gap: 28px;
     }
 
     .hero-image {
@@ -469,8 +477,7 @@ section.final-cta .cta-actions {
         grid-template-columns: repeat(3, 1fr);
     }
 
-    .module-box,
-    .module-box > div:last-child {
+    .module-box {
         grid-template-columns: 1fr;
     }
 
@@ -484,9 +491,13 @@ section.final-cta .cta-actions {
         width: 92%;
     }
 
+    .back-link {
+        padding-top: 22px;
+    }
+
     section.hero {
         grid-template-columns: 1fr;
-        gap: 22px;
+        gap: 24px;
     }
 
     .hero-copy h1 {
@@ -504,8 +515,12 @@ section.final-cta .cta-actions {
 
     section.course-layout {
         grid-template-columns: 1fr;
-        gap: 20px;
-        margin-top: 55px;
+        gap: 28px !important;
+        margin-top: 60px !important;
+    }
+
+    .main-column > .content-section {
+        margin-bottom: 36px !important;
     }
 
     .main-column h2 {
@@ -525,6 +540,8 @@ section.final-cta .cta-actions {
     }
 
     .module-box {
+        max-width: 100%;
+        grid-template-columns: 1fr;
         font-size: 10px;
     }
 
@@ -539,23 +556,24 @@ section.final-cta .cta-actions {
     }
 
     aside.sidebar {
-        gap: 22px;
-        margin-top: 10px;
+        gap: 24px !important;
+        margin-top: 12px;
     }
 
-    section.final-cta {
-        padding: 40px 5px 48px;
+    main section.final-cta#daftar {
+        padding-top: 55px !important;
+        padding-bottom: 60px !important;
     }
 
-    section.final-cta h2 {
+    main section.final-cta#daftar h2 {
         font-size: 24px;
     }
 
-    section.final-cta p {
+    main section.final-cta#daftar p {
         font-size: 12px;
     }
 
-    section.final-cta .cta-actions {
-        gap: 10px;
+    main section.final-cta#daftar .cta-actions {
+        gap: 12px;
     }
 }

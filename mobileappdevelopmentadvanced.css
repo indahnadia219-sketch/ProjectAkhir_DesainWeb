@@ -24,6 +24,14 @@ a {
     color: inherit;
 }
 
+section.hero,
+main.main-container,
+section.cta-section {
+    width: 90%;
+    max-width: 1250px;
+    margin-inline: auto;
+}
+
 /* =========================
    BUTTONS
 ========================= */
@@ -41,33 +49,43 @@ a {
     cursor: pointer;
 }
 
-.register-button:hover {
+.register-button:hover,
+.register-button:active,
+.register-button:focus {
     background: var(--purple-hover);
     border-color: var(--purple-hover);
     transform: translateY(-2px);
     color: #fff;
 }
 
-section.cta-section .contact-button,
+section.cta-section .cta-buttons a.contact-button,
+a.contact-button,
 .contact-button {
     background: transparent !important;
-    border: 1px solid var(--border-strong);
+    background-color: transparent !important;
+    border: 1px solid var(--border-strong) !important;
     padding: 10px 23px;
+    min-width: 145px;
+    display: inline-block;
     font-size: 12px;
     font-weight: 600;
-    display: inline-block;
+    text-align: center;
     color: var(--text) !important;
     transition: 0.3s;
     cursor: pointer;
 }
 
-section.cta-section .contact-button:hover,
-section.cta-section .contact-button:active,
-section.cta-section .contact-button:focus,
+section.cta-section .cta-buttons a.contact-button:hover,
+section.cta-section .cta-buttons a.contact-button:active,
+section.cta-section .cta-buttons a.contact-button:focus,
+a.contact-button:hover,
+a.contact-button:active,
+a.contact-button:focus,
 .contact-button:hover,
 .contact-button:active,
 .contact-button:focus {
     background: rgba(255, 255, 255, 0.65) !important;
+    background-color: rgba(255, 255, 255, 0.65) !important;
     border-color: var(--text) !important;
     color: var(--text) !important;
     transform: translateY(-2px);
@@ -77,20 +95,19 @@ section.cta-section .contact-button:focus,
    HERO
 ========================= */
 section.hero {
-    width: 90%;
-    max-width: 1250px;
-    margin-inline: auto;
     display: grid;
     grid-template-columns: 1.5fr 1fr;
-    gap: 45px;
+    gap: 50px;
     align-items: center;
-    padding-top: 15px;
+    padding-top: 28px;
 }
 
 .back-link {
     font-size: 13px;
     font-weight: 600;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     margin-bottom: 22px;
 }
 
@@ -98,14 +115,14 @@ section.hero {
     font-size: clamp(30px, 3.2vw, 42px);
     line-height: 1.2;
     font-weight: 800;
-    margin: 0 0 12px;
+    margin: 0 0 14px;
 }
 
 .hero-content p {
     color: var(--muted);
     font-size: 14px;
     max-width: 650px;
-    margin: 0 0 17px;
+    margin: 0 0 20px;
 }
 
 .hero-image img {
@@ -134,16 +151,13 @@ section.hero {
    MAIN LAYOUT (2 KOLOM)
 ========================= */
 main.main-container {
-    width: 90%;
-    max-width: 1250px;
-    margin-inline: auto;
     display: grid;
     grid-template-columns: 1.85fr 0.95fr;
     gap: 65px;
     align-items: start;
-    margin-top: 85px;
-    margin-bottom: 0;
-    padding-bottom: 0;
+    margin-top: 85px !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
 }
 
 .main-content {
@@ -151,17 +165,18 @@ main.main-container {
 }
 
 .main-content > .content-section {
-    margin-bottom: 35px;
+    margin-top: 0 !important;
+    margin-bottom: 48px !important;
 }
 
 .main-content > .content-section:last-child {
-    margin-bottom: 0;
+    margin-bottom: 0 !important;
 }
 
 .main-content h2 {
     font-size: 27px;
     font-weight: 700;
-    margin: 0 0 12px;
+    margin: 0 0 16px;
 }
 
 .description {
@@ -169,16 +184,12 @@ main.main-container {
     color: var(--muted);
     font-size: 14px;
     text-align: justify;
-    line-height: 1.45;
+    line-height: 1.55;
 }
 
 /* =========================
    CHECK LIST (LEARNING & SUITABLE)
 ========================= */
-.learning-section {
-    margin-top: 25px;
-}
-
 .check-list {
     list-style: none;
     margin: 0;
@@ -188,7 +199,7 @@ main.main-container {
 .check-list li {
     position: relative;
     padding-left: 28px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
     color: var(--muted);
     font-size: 13px;
 }
@@ -210,14 +221,10 @@ main.main-container {
 /* =========================
    TOOLS
 ========================= */
-.tools-section {
-    margin-top: 45px;
-}
-
 .tools-list {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
+    gap: 12px;
 }
 
 .tool-card {
@@ -228,7 +235,7 @@ main.main-container {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 10px 5px;
+    padding: 12px 6px;
     transition: 0.3s;
 }
 
@@ -249,33 +256,30 @@ main.main-container {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 800;
 }
 
 .vscode  { color: #007acc; }
 .figma   { color: #a259ff; }
 .github  { color: var(--text); }
-.flutter { color: #38bdf8; }
+.flutter { color: #54c5f8; }
 .android { color: #3ddc84; }
 .dart    { color: #0175c2; }
 
 /* =========================
    MATERI PEMBELAJARAN (20 MODUL)
 ========================= */
-.material-section {
-    margin-top: 35px;
-}
-
 .material-box {
     background: var(--panel);
-    padding: 22px 18px;
+    padding: 25px 20px;
+    max-width: 720px;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 4px 24px;
+    gap: 16px 24px;
     color: var(--muted);
     font-size: 11px;
-    line-height: 1.75;
+    line-height: 1.85;
 }
 
 .material-box ul {
@@ -284,28 +288,21 @@ main.main-container {
     padding: 0;
 }
 
-.material-box ul:last-child {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 4px 24px;
+.material-box li {
+    margin: 0 0 5px;
 }
 
-.material-box li {
-    margin: 0 0 4px;
+.material-box li:last-child {
+    margin-bottom: 0;
 }
 
 /* =========================
    PROYEK AKHIR
 ========================= */
-.project-section {
-    margin-top: 30px;
-}
-
 .project-content {
     display: flex;
     align-items: flex-start;
-    gap: 17px;
+    gap: 20px;
 }
 
 .project-content img {
@@ -324,27 +321,28 @@ main.main-container {
     margin: 0;
     color: var(--muted);
     font-size: 13px;
-    line-height: 1.45;
+    line-height: 1.5;
     text-align: justify;
 }
 
 /* =========================
-   SIDEBAR (COMPACT & ALIGNED)
+   SIDEBAR
 ========================= */
 aside.sidebar {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 24px !important;
 }
 
 aside.sidebar .sidebar-card {
     background: var(--panel);
-    padding: 15px;
+    padding: 18px !important;
+    margin: 0 !important;
 }
 
 aside.sidebar .sidebar-card h3 {
     font-size: 16px;
-    margin: 0 0 12px;
+    margin: 0 0 14px;
 }
 
 aside.sidebar .info-row {
@@ -352,7 +350,7 @@ aside.sidebar .info-row {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 8px;
+    margin-bottom: 10px !important;
     font-size: 10px;
     color: var(--muted);
 }
@@ -364,8 +362,9 @@ aside.sidebar .info-row span:first-child {
 }
 
 aside.sidebar .info-row span:first-child b {
+    color: var(--purple) !important;
     font-weight: 400;
-    margin-right: 4px;
+    margin-right: 5px;
 }
 
 aside.sidebar .info-row span:last-child {
@@ -373,20 +372,20 @@ aside.sidebar .info-row span:last-child {
 }
 
 aside.sidebar .price {
-    margin-top: 14px;
+    margin: 16px 0 12px;
 }
 
 aside.sidebar .price h3 {
+    margin: 0 0 4px;
     color: var(--purple);
     font-size: 15px;
     font-weight: 700;
-    margin: 0 0 2px;
 }
 
 aside.sidebar .price h2 {
     font-size: 18px;
     font-weight: 700;
-    margin: 0 0 9px;
+    margin: 0;
 }
 
 /* =========================
@@ -394,8 +393,8 @@ aside.sidebar .price h2 {
 ========================= */
 aside.sidebar .advantage {
     display: flex;
-    gap: 11px;
-    margin-bottom: 10px;
+    gap: 12px;
+    margin-bottom: 12px;
 }
 
 aside.sidebar .advantage:last-child {
@@ -410,14 +409,15 @@ aside.sidebar .advantage-icon {
 
 aside.sidebar .advantage h4 {
     font-size: 11px;
-    margin: 0 0 2px;
+    color: var(--text);
+    margin: 0 0 3px;
 }
 
 aside.sidebar .advantage p {
     margin: 0;
     color: var(--muted);
     font-size: 10px;
-    line-height: 1.35;
+    line-height: 1.4;
 }
 
 /* =========================
@@ -425,9 +425,9 @@ aside.sidebar .advantage p {
 ========================= */
 aside.sidebar .suitable-card .check-list li {
     font-size: 10px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     padding-left: 20px;
-    line-height: 1.35;
+    line-height: 1.4;
 }
 
 aside.sidebar .suitable-card .check-list li:last-child {
@@ -438,18 +438,16 @@ aside.sidebar .suitable-card .check-list li:last-child {
    CTA SECTION (CENTERED BEFORE FOOTER)
 ========================= */
 section.cta-section {
-    width: 90%;
-    max-width: 1250px;
-    margin-inline: auto;
     text-align: center;
     margin-top: 0 !important;
     margin-bottom: 0 !important;
-    padding: 72px 15px 72px !important;
+    padding-top: 85px !important;
+    padding-bottom: 90px !important;
 }
 
 section.cta-section h2 {
     font-size: 30px;
-    margin: 0 0 13px;
+    margin: 0 0 14px;
 }
 
 section.cta-section p {
@@ -463,7 +461,7 @@ section.cta-section .cta-buttons {
     display: flex;
     justify-content: center;
     gap: 20px;
-    margin-top: 28px;
+    margin-top: 30px;
     flex-wrap: wrap;
 }
 
@@ -472,12 +470,12 @@ section.cta-section .cta-buttons {
 ========================= */
 @media (max-width: 900px) {
     main.main-container {
-        gap: 25px;
+        gap: 28px !important;
         grid-template-columns: 1.5fr 1fr;
     }
 
     section.hero {
-        gap: 25px;
+        gap: 28px;
     }
 
     .hero-image img {
@@ -488,8 +486,7 @@ section.cta-section .cta-buttons {
         grid-template-columns: repeat(3, 1fr);
     }
 
-    .material-box,
-    .material-box ul:last-child {
+    .material-box {
         grid-template-columns: 1fr;
     }
 
@@ -507,12 +504,8 @@ section.cta-section .cta-buttons {
 
     section.hero {
         grid-template-columns: 1fr;
-        gap: 22px;
-        padding-top: 20px;
-    }
-
-    .back-link {
-        margin-bottom: 18px;
+        gap: 24px;
+        padding-top: 22px;
     }
 
     .hero-content h1 {
@@ -530,8 +523,12 @@ section.cta-section .cta-buttons {
 
     main.main-container {
         grid-template-columns: 1fr;
-        gap: 20px;
-        margin-top: 55px;
+        gap: 28px !important;
+        margin-top: 60px !important;
+    }
+
+    .main-content > .content-section {
+        margin-bottom: 36px !important;
     }
 
     .main-content h2 {
@@ -551,6 +548,8 @@ section.cta-section .cta-buttons {
     }
 
     .material-box {
+        max-width: 100%;
+        grid-template-columns: 1fr;
         font-size: 10px;
     }
 
@@ -565,12 +564,13 @@ section.cta-section .cta-buttons {
     }
 
     aside.sidebar {
-        gap: 22px;
-        margin-top: 10px;
+        gap: 24px !important;
+        margin-top: 12px;
     }
 
     section.cta-section {
-        padding: 40px 5px 48px !important;
+        padding-top: 55px !important;
+        padding-bottom: 60px !important;
     }
 
     section.cta-section h2 {
@@ -582,6 +582,6 @@ section.cta-section .cta-buttons {
     }
 
     section.cta-section .cta-buttons {
-        gap: 10px;
+        gap: 12px;
     }
 }

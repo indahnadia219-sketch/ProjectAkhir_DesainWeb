@@ -1,6 +1,6 @@
 /* =========================================================
    DETAIL KURSUS — UI/UX DESIGN FUNDAMENTALS (BEGINNER)
-   (Layout Standar Digital Marketing Advanced)
+   (Standar Nexora Academy - Referensi Creative Design)
 ========================================================= */
 * {
     box-sizing: border-box;
@@ -14,7 +14,7 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: 'Inter', Arial, sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
     line-height: 1.5;
 }
@@ -30,48 +30,71 @@ a {
     margin-inline: auto;
 }
 
-/* BUTTONS */
-.button {
-    display: inline-block;
+/* =========================
+   BUTTONS
+========================= */
+.button.button-primary,
+.button:not(.button-outline) {
+    background: var(--purple);
+    border: 1px solid var(--purple);
+    color: #fff;
     padding: 11px 22px;
+    min-width: 145px;
+    display: inline-block;
     font-size: 12px;
     font-weight: 700;
     text-align: center;
     transition: 0.3s;
+    cursor: pointer;
 }
 
-.button-primary {
-    background: var(--purple);
-    border: 1px solid var(--purple);
-    color: #fff;
-    min-width: 145px;
-}
-
-.button-primary:hover {
+.button.button-primary:hover,
+.button.button-primary:active,
+.button.button-primary:focus,
+.button:not(.button-outline):hover {
     background: var(--purple-hover);
     border-color: var(--purple-hover);
     transform: translateY(-2px);
     color: #fff;
 }
 
-.button-outline {
-    background: transparent;
-    border: 1px solid var(--border-strong);
+main section.closing.container#daftar .closing-actions a.button.button-outline,
+a.button.button-outline,
+.button.button-outline {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 1px solid var(--border-strong) !important;
     padding: 10px 23px;
+    min-width: 145px;
+    display: inline-block;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--text);
+    text-align: center;
+    color: var(--text) !important;
+    transition: 0.3s;
+    cursor: pointer;
 }
 
-.button-outline:hover {
-    background: var(--text);
-    border-color: var(--text);
-    color: var(--bg);
+main section.closing.container#daftar .closing-actions a.button.button-outline:hover,
+main section.closing.container#daftar .closing-actions a.button.button-outline:active,
+main section.closing.container#daftar .closing-actions a.button.button-outline:focus,
+a.button.button-outline:hover,
+a.button.button-outline:active,
+a.button.button-outline:focus,
+.button.button-outline:hover,
+.button.button-outline:active,
+.button.button-outline:focus {
+    background: rgba(255, 255, 255, 0.65) !important;
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    border-color: var(--text) !important;
+    color: var(--text) !important;
+    transform: translateY(-2px);
 }
 
 /* =========================
    HERO
 ========================= */
-.course-hero {
+section.course-hero.container {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
     gap: 45px;
@@ -82,7 +105,10 @@ a {
 .back-link {
     font-size: 13px;
     font-weight: 600;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
     margin-bottom: 25px;
 }
 
@@ -115,6 +141,9 @@ a {
 }
 
 .tags span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     background: var(--purple);
     padding: 5px 9px;
     font-size: 10px;
@@ -125,23 +154,29 @@ a {
 /* =========================
    MAIN LAYOUT (2 KOLOM)
 ========================= */
-.course-layout {
+section.course-layout.container {
     display: grid;
     grid-template-columns: 1.85fr 0.95fr;
     gap: 65px;
     align-items: start;
     margin-top: 85px;
+    margin-bottom: 0;
+    padding-bottom: 0;
 }
 
 .course-content {
     min-width: 0;
 }
 
-.content-section {
+.course-content > .content-section {
     margin-bottom: 35px;
 }
 
-.content-section h2 {
+.course-content > .content-section:last-child {
+    margin-bottom: 0;
+}
+
+.course-content h2 {
     font-size: 27px;
     font-weight: 700;
     margin: 0 0 12px;
@@ -156,7 +191,7 @@ a {
 }
 
 /* =========================
-   LEARNING LIST
+   CHECK LIST (LEARNING & SUITABLE)
 ========================= */
 .learning {
     margin-top: 25px;
@@ -228,16 +263,16 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 800;
 }
 
 .figjam { color: #a259ff; }
 .miro   { color: #ffd02f; }
-.figma  { color: #0acf83; }
+.figma  { color: #f24e1e; }
 
 /* =========================
-   COURSE MATERIAL
+   MATERI PEMBELAJARAN
 ========================= */
 .modules {
     margin-top: 35px;
@@ -261,7 +296,7 @@ a {
 }
 
 /* =========================
-   FINAL PROJECT
+   PROJECT AKHIR
 ========================= */
 .final-project {
     margin-top: 30px;
@@ -294,152 +329,166 @@ a {
 }
 
 /* =========================
-   SIDEBAR
+   SIDEBAR (UKURAN SAMA PERSIS REFERENSI)
 ========================= */
-.sidebar {
+aside.sidebar {
     display: flex;
     flex-direction: column;
     gap: 55px;
 }
 
-.info-card {
+aside.sidebar .info-card {
     background: var(--panel);
     padding: 17px;
 }
 
-.info-card h3 {
+aside.sidebar .info-card h3 {
     font-size: 17px;
     margin: 0 0 20px;
 }
 
-.course-facts {
+aside.sidebar .course-facts {
     margin: 0;
 }
 
-.course-facts div {
+aside.sidebar .course-facts div {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 10px;
     margin-bottom: 12px;
-}
-
-.course-facts dt,
-.course-facts dd {
     font-size: 10px;
-    margin: 0;
+    color: var(--muted);
 }
 
-.course-facts dt {
+aside.sidebar .course-facts dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-weight: 600;
     color: var(--text);
     white-space: nowrap;
+    margin: 0;
 }
 
-.course-facts dd {
-    color: var(--muted);
+aside.sidebar .course-facts dt i {
+    color: var(--purple);
+    font-size: 14px;
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+aside.sidebar .course-facts dd {
+    margin: 0 0 0 auto;
     text-align: right;
+    color: var(--muted);
 }
 
-.info-card h4 {
+aside.sidebar .info-card h4 {
     margin: 23px 0 4px;
     color: var(--purple);
     font-size: 16px;
     font-weight: 700;
 }
 
-.price {
+aside.sidebar .price {
     display: block;
     font-size: 19px;
     font-weight: 700;
-    margin-bottom: 10px;
+    margin: 0 0 10px;
 }
 
 /* =========================
-   ADVANTAGES
+   KEUNGGULAN KURSUS
 ========================= */
-.benefits {
-    padding: 18px;
+aside.sidebar .benefits {
+    padding: 17px;
 }
 
-.benefits h3 {
+aside.sidebar .benefits h3 {
     margin-bottom: 17px;
 }
 
-.benefit {
+aside.sidebar .benefit {
     display: flex;
-    align-items: flex-start;
     gap: 13px;
     margin-bottom: 15px;
 }
 
-.benefit:last-child {
+aside.sidebar .benefit:last-child {
     margin-bottom: 0;
 }
 
-.benefit > span {
+aside.sidebar .benefit > i {
     color: var(--purple);
-    font-size: 20px;
+    font-size: 18px;
     min-width: 23px;
-    line-height: 1;
+    text-align: center;
+    margin-top: 2px;
 }
 
-.benefit p {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+aside.sidebar .benefit p {
     margin: 0;
 }
 
-.benefit b {
-    color: var(--text);
+aside.sidebar .benefit b {
+    display: block;
     font-size: 11px;
+    color: var(--text);
+    margin-bottom: 3px;
 }
 
-.benefit small {
-    font-size: 10px;
+aside.sidebar .benefit small {
+    display: block;
     color: var(--muted);
+    font-size: 10px;
     line-height: 1.4;
 }
 
 /* =========================
-   SUITABILITY
+   COCOK UNTUK KAMU
 ========================= */
-.suitable {
+aside.sidebar .suitable {
     padding: 17px;
 }
 
-.suitable h3 {
+aside.sidebar .suitable h3 {
     margin-bottom: 15px;
 }
 
-.check-list.compact li {
+aside.sidebar .check-list.compact li {
     font-size: 10px;
     margin-bottom: 13px;
     padding-left: 23px;
 }
 
-/* =========================
-   CTA
-========================= */
-.closing {
-    text-align: center;
-    padding: 72px 15px 64px;
+aside.sidebar .check-list.compact li:last-child {
+    margin-bottom: 0;
 }
 
-.closing h2 {
+/* =========================
+   CLOSING CTA (CENTERED BEFORE FOOTER)
+========================= */
+main section.closing.container#daftar {
+    text-align: center;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 72px 15px 64px !important;
+}
+
+main section.closing.container#daftar h2 {
     font-size: 30px;
     margin: 0 0 13px;
 }
 
-.closing p {
+main section.closing.container#daftar p {
     margin: 0;
     color: var(--muted);
     font-size: 13px;
     line-height: 1.7;
 }
 
-.closing-actions {
+main section.closing.container#daftar .closing-actions {
     display: flex;
     justify-content: center;
     gap: 20px;
@@ -451,12 +500,12 @@ a {
    TABLET & MOBILE
 ========================= */
 @media (max-width: 900px) {
-    .course-layout {
+    section.course-layout.container {
         gap: 25px;
         grid-template-columns: 1.5fr 1fr;
     }
 
-    .course-hero {
+    section.course-hero.container {
         gap: 25px;
     }
 
@@ -478,7 +527,7 @@ a {
         width: 92%;
     }
 
-    .course-hero {
+    section.course-hero.container {
         grid-template-columns: 1fr;
         gap: 22px;
         padding-top: 20px;
@@ -501,13 +550,17 @@ a {
         aspect-ratio: 16 / 9;
     }
 
-    .course-layout {
+    section.course-layout.container {
         grid-template-columns: 1fr;
         gap: 20px;
         margin-top: 55px;
     }
 
-    .content-section h2 {
+    .course-content > .content-section {
+        margin-bottom: 35px;
+    }
+
+    .course-content h2 {
         font-size: 23px;
     }
 
@@ -538,24 +591,44 @@ a {
         aspect-ratio: 16 / 9;
     }
 
-    .sidebar {
+    aside.sidebar {
         gap: 22px;
         margin-top: 10px;
     }
 
-    .closing {
-        padding: 56px 5px 48px;
+    aside.sidebar .info-card h3 {
+        font-size: 17px;
     }
 
-    .closing h2 {
-        font-size: 24px;
+    aside.sidebar .course-facts div {
+        font-size: 11px;
     }
 
-    .closing p {
+    aside.sidebar .benefit b {
         font-size: 12px;
     }
 
-    .closing-actions {
+    aside.sidebar .benefit small {
+        font-size: 11px;
+    }
+
+    aside.sidebar .check-list.compact li {
+        font-size: 11px;
+    }
+
+    main section.closing.container#daftar {
+        padding: 56px 5px 48px !important;
+    }
+
+    main section.closing.container#daftar h2 {
+        font-size: 24px;
+    }
+
+    main section.closing.container#daftar p {
+        font-size: 12px;
+    }
+
+    main section.closing.container#daftar .closing-actions {
         gap: 10px;
     }
 }
