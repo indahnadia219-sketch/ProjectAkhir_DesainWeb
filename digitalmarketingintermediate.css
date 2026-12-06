@@ -573,3 +573,12 @@ a {
         gap: 10px;
     }
 }
+
+
+/* FIX: pastikan tautan kembali ke daftar kursus dapat diklik */
+.back-link {
+    position: relative;
+    z-index: 5;
+    pointer-events: auto;
+    cursor: pointer;
+}
