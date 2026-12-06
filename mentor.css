@@ -34,7 +34,9 @@ a {
 
 .btn:hover {
   background: var(--purple-hover);
-  transform: translateY(-2px); color: #fff;}
+  transform: translateY(-2px);
+  color: #fff;
+}
 
 /* CONTAINER */
 
@@ -115,6 +117,7 @@ a {
 }
 
 .qualities p {
+  text-align: center;
   font-size: 11px;
   color: var(--muted);
   margin: 0 auto;
@@ -205,7 +208,7 @@ a {
 
 .mentor-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0,0,0,.2);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
 }
 
 @keyframes appear {
@@ -329,7 +332,6 @@ a {
 /* TABLET */
 
 @media (max-width: 900px) {
-
   .container {
     width: 90%;
   }
