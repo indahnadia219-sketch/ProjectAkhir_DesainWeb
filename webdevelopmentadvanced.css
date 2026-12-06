@@ -1,440 +1,561 @@
-/* DETAIL KURSUS — FULL-STACK WEB DEVELOPMENT (ADVANCED) */
+/* =========================================================
+   DETAIL KURSUS — FULL-STACK WEB DEVELOPMENT (ADVANCED)
+   (Standar Nexora Academy - Full Override Tanpa Ubah HTML)
+========================================================= */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Inter", Arial, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
-a { color: inherit; text-decoration: none; }
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
 main {
-  width: min(1140px, calc(100% - 48px));
-  margin: 0 auto;
+    width: 90%;
+    max-width: 1250px;
+    margin-inline: auto;
 }
 
-/* BUTTONS */
+/* =========================
+   BUTTONS
+========================= */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 36px;
-  padding: 0 20px;
-  font-size: 11px;
-  font-weight: 700;
-  border: 1px solid transparent;
-  transition: .2s ease;
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    transition: 0.3s;
+    cursor: pointer;
 }
 
 .btn-primary {
-  background: var(--purple);
-  border-color: var(--purple);
-  color: #fff;
+    background: var(--purple);
+    border: 1px solid var(--purple);
+    color: #fff;
+    padding: 11px 22px;
+    min-width: 145px;
 }
+
 .btn-primary:hover {
-  background: var(--purple-hover);
-  transform: translateY(-1px);
-  color: #fff;
+    background: var(--purple-hover);
+    border-color: var(--purple-hover);
+    transform: translateY(-2px);
+    color: #fff;
 }
 
 .btn-outline {
-  background: transparent;
-  border-color: var(--border-strong);
-  color: var(--text);
+    border: 1px solid var(--border-strong);
+    padding: 10px 23px;
+    font-weight: 600;
+    color: var(--text);
 }
+
 .btn-outline:hover {
-  background: var(--panel);
-  border-color: var(--purple-hover);
-  color: var(--text);
+    background: var(--text);
+    color: var(--bg);
 }
 
-/* BACK LINK & HERO */
+/* =========================
+   BACK LINK & HERO
+========================= */
 .back-link {
-  padding-top: 22px;
-  margin-bottom: 14px;
-}
-.back-link a {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text);
+    padding-top: 15px;
+    margin-bottom: 18px;
 }
 
-.hero {
-  display: grid;
-  grid-template-columns: 1.25fr .85fr;
-  align-items: center;
-  gap: 48px;
-  padding-bottom: 36px;
+.back-link a {
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+section.hero {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 45px;
+    align-items: center;
 }
 
 .hero-copy h1 {
-  font-size: clamp(32px, 3.5vw, 42px);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -.8px;
-  margin-bottom: 16px;
+    font-size: clamp(30px, 3.2vw, 42px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin: 0 0 12px;
 }
 
 .hero-copy p {
-  color: var(--muted);
-  font-size: 13.5px;
-  line-height: 1.55;
-  max-width: 560px;
-  margin-bottom: 18px;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.tags span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--purple);
-  color: #fff;
-  padding: 5px 10px;
-  font-size: 10px;
-  font-weight: 700;
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 650px;
+    margin: 0 0 17px;
 }
 
 .hero-image {
-  width: 100%;
-  height: 205px;
-  object-fit: cover;
-  border-radius: 14px;
-  display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
 }
 
-/* KONTEN UTAMA 2 KOLOM */
-.course-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(280px, .85fr);
-  gap: 55px;
-  align-items: start;
+.tags {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
 }
 
-.main-column { min-width: 0; }
-
-.content-section { margin-bottom: 30px; }
-
-.content-section h2 {
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: -.4px;
-  margin-bottom: 10px;
+.tags span {
+    background: var(--purple);
+    padding: 5px 9px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #fff;
 }
 
-.content-section p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-  text-align: justify;
+/* =========================
+   MAIN LAYOUT (2 KOLOM)
+========================= */
+section.course-layout {
+    display: grid;
+    grid-template-columns: 1.85fr 0.95fr;
+    gap: 65px;
+    align-items: start;
+    margin-top: 85px;
 }
 
-/* CHECKLIST */
+.main-column {
+    min-width: 0;
+}
+
+.main-column > .content-section {
+    margin-bottom: 35px;
+}
+
+.main-column > .content-section:last-child {
+    margin-bottom: 0;
+}
+
+.main-column h2 {
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.about p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: justify;
+    line-height: 1.45;
+}
+
+/* =========================
+   CHECK LIST (LEARN & SUITABLE)
+========================= */
+.learn {
+    margin-top: 25px;
+}
+
 .check-list {
-  list-style: none;
-  margin-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .check-list li {
-  position: relative;
-  padding-left: 22px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .check-list li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  top: -1px;
-  color: var(--purple-hover);
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.1;
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    color: var(--purple);
+    font-size: 18px;
+    font-weight: 800;
 }
 
-/* TOOLS */
+/* =========================
+   TOOLS
+========================= */
+.tools-section {
+    margin-top: 45px;
+}
+
 .tools-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
 }
 
 .tool {
-  width: 82px;
-  height: 76px;
-  background: var(--panel);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 6px;
-  text-align: center;
+    background: var(--panel);
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 5px;
+    transition: 0.3s;
+}
+
+.tool:hover {
+    background: var(--panel-raised);
+    transform: translateY(-4px);
+}
+
+.tool small {
+    font-size: 10px;
+    color: var(--text-soft);
+    text-align: center;
 }
 
 .tool-logo {
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: 11px;
-  color: #fff;
-  background: var(--purple);
-}
-.html-logo { background: #e34f26; }
-.css-logo { background: #1572b6; }
-.js-logo { background: #f7df1e; color: #111; }
-.react-logo { background: #20232a; color: #61dafb; font-size: 15px; }
-.node-logo { background: #339933; }
-.mysql-logo { background: #00758f; font-size: 8.5px; }
-.github-logo { background: #24292f; font-size: 14px; }
-.vscode-logo { background: #007acc; }
-
-.tool small {
-  font-size: 8.5px;
-  color: var(--muted);
-  line-height: 1.2;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 800;
 }
 
-/* MATERI PEMBELAJARAN (2 KOLOM RAPI AGAR TIDAK SEMPIT) */
+.html-logo   { color: #e34f26; }
+.css-logo    { color: #1572b6; }
+.js-logo     { color: #f7df1e; }
+.react-logo  { color: #61dafb; }
+.node-logo   { color: #68a063; }
+.mysql-logo  { color: #00758f; font-size: 18px; }
+.github-logo { color: var(--text); }
+.vscode-logo { color: #007acc; }
+
+/* =========================
+   MATERI PEMBELAJARAN (20 MODUL)
+========================= */
+.modules-section {
+    margin-top: 35px;
+}
+
 .module-box {
-  width: 100%;
-  background: var(--panel);
-  padding: 16px 18px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 22px;
+    background: var(--panel);
+    padding: 22px 18px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 24px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.75;
 }
 
 .module-box > div:last-child {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 22px;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 24px;
 }
 
 .module-box p {
-  font-size: 10.5px;
-  line-height: 1.75;
-  color: var(--muted);
-  text-align: left;
-  margin: 0;
+    margin: 0 0 4px;
 }
 
-/* PROYEK AKHIR */
+/* =========================
+   PROYEK AKHIR
+========================= */
+.project-section {
+    margin-top: 30px;
+}
+
 .project {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  margin-top: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
 }
 
 .project img {
-  width: 165px;
-  height: 92px;
-  object-fit: cover;
-  flex-shrink: 0;
+    width: 190px;
+    height: 105px;
+    object-fit: cover;
+    flex-shrink: 0;
 }
 
 .project h3 {
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 6px;
+    font-size: 15px;
+    margin: 0 0 8px;
 }
 
 .project p {
-  font-size: 11.5px;
-  line-height: 1.45;
-  text-align: left;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: justify;
 }
 
-/* SIDEBAR KANAN (SEJAJAR DENGAN TENTANG KURSUS) */
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  padding-top: 0;
+/* =========================
+   SIDEBAR (COMPACT)
+========================= */
+aside.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.side-card {
-  background: var(--panel);
-  padding: 20px 24px 22px;
+aside.sidebar .side-card {
+    background: var(--panel);
+    padding: 15px;
 }
 
-.side-card h3 {
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 16px;
+aside.sidebar .side-card h3 {
+    font-size: 16px;
+    margin: 0 0 13px;
+    line-height: 1.3;
 }
 
-.info-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
-  font-size: 10.5px;
+aside.sidebar .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 10px;
+    color: var(--muted);
 }
 
-.info-row span:first-child {
-  font-weight: 700;
-  color: var(--text);
-  display: inline-flex;
-  align-items: center;
+aside.sidebar .info-row span:first-child {
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
 }
 
-.info-row span:first-child b {
-  display: inline-block;
-  width: 22px;
-  color: var(--purple-hover);
-  font-size: 13px;
-  font-weight: 400;
+aside.sidebar .info-row span:first-child b {
+    font-weight: 400;
+    margin-right: 4px;
 }
 
-.info-row span:last-child {
-  color: var(--muted);
-  text-align: right;
+aside.sidebar .info-row span:last-child {
+    text-align: right;
 }
 
-.price-label {
-  color: var(--purple-hover);
-  font-size: 14px;
-  font-weight: 800;
-  margin-top: 16px;
-  margin-bottom: 2px;
+aside.sidebar .price-label {
+    margin-top: 15px;
+    color: var(--purple);
+    font-size: 15px;
+    font-weight: 700;
 }
 
-.price {
-  color: var(--text);
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 12px;
+aside.sidebar .price {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 2px 0 10px;
 }
 
-.benefit {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin: 12px 0;
+aside.sidebar .register-btn {
+    width: auto;
 }
 
-.benefit-icon {
-  width: 18px;
-  color: var(--purple-hover);
-  font-size: 16px;
-  line-height: 1.1;
-  flex-shrink: 0;
+/* =========================
+   KEUNGGULAN KURSUS
+========================= */
+aside.sidebar .benefit {
+    display: flex;
+    gap: 11px;
+    margin-bottom: 11px;
 }
 
-.benefit h4 {
-  color: var(--text);
-  font-size: 10.5px;
-  font-weight: 700;
-  margin-bottom: 2px;
+aside.sidebar .benefit:last-child {
+    margin-bottom: 0;
 }
 
-.benefit p {
-  font-size: 9.5px;
-  color: var(--muted);
-  line-height: 1.45;
+aside.sidebar .benefit-icon {
+    color: var(--purple);
+    font-size: 18px;
+    min-width: 20px;
 }
 
-.suitable .check-list {
-  gap: 10px;
-  margin-top: 0;
+aside.sidebar .benefit h4 {
+    font-size: 11px;
+    margin: 0 0 2px;
 }
 
-.suitable .check-list li {
-  font-size: 10px;
-  line-height: 1.45;
+aside.sidebar .benefit p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.35;
 }
 
-/* CTA BAWAH */
-.final-cta {
-  text-align: center;
-  padding-top: 56px;
+/* =========================
+   COCOK UNTUK KAMU
+========================= */
+aside.sidebar .suitable .check-list li {
+    font-size: 10px;
+    margin-bottom: 9px;
+    padding-left: 20px;
+    line-height: 1.35;
 }
 
-.final-cta h2 {
-  font-size: 25px;
-  font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: -.5px;
-  margin-bottom: 10px;
+aside.sidebar .suitable .check-list li:last-child {
+    margin-bottom: 0;
 }
 
-.final-cta p {
-  color: var(--muted);
-  font-size: 11.5px;
-  line-height: 1.55;
-  margin-bottom: 20px;
+/* =========================
+   FINAL CTA
+========================= */
+section.final-cta {
+    text-align: center;
+    padding: 100px 15px 64px;
 }
 
-.cta-actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
+section.final-cta h2 {
+    font-size: 30px;
+    margin: 0 0 13px;
 }
 
-/* RESPONSIF */
-@media (max-width: 900px) {
-  .course-layout {
-    gap: 28px;
-    grid-template-columns: minmax(0, 1.45fr) minmax(260px, .85fr);
-  }
-  .hero { gap: 25px; }
-  .module-box,
-  .module-box > div:last-child {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
+section.final-cta p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
 }
 
-@media (max-width: 680px) {
-  main { width: min(100% - 36px, 560px); }
-  .hero {
-    grid-template-columns: 1fr;
+section.final-cta .cta-actions {
+    display: flex;
+    justify-content: center;
     gap: 20px;
-    padding-bottom: 26px;
-  }
-  .hero-image { height: 210px; }
-  .course-layout {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .sidebar { gap: 16px; }
-  .project { align-items: flex-start; }
-  .project img {
-    width: 42%;
-    height: auto;
-    aspect-ratio: 1.8 / 1;
-  }
-  .final-cta { padding-top: 38px; }
-  .final-cta h2 { font-size: 21px; }
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   TABLET & MOBILE
+========================= */
+@media (max-width: 900px) {
+    section.course-layout {
+        gap: 25px;
+        grid-template-columns: 1.5fr 1fr;
+    }
+
+    section.hero {
+        gap: 25px;
+    }
+
+    .hero-image {
+        height: 180px;
+    }
+
+    .tools-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .module-box,
+    .module-box > div:last-child {
+        grid-template-columns: 1fr;
+    }
+
+    .project img {
+        width: 150px;
+    }
+}
+
+@media (max-width: 650px) {
+    main {
+        width: 92%;
+    }
+
+    section.hero {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .hero-copy h1 {
+        font-size: 30px;
+    }
+
+    .hero-copy p {
+        font-size: 13px;
+    }
+
+    .hero-image {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    section.course-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 55px;
+    }
+
+    .main-column h2 {
+        font-size: 23px;
+    }
+
+    .about p {
+        font-size: 13px;
+    }
+
+    .check-list li {
+        font-size: 12px;
+    }
+
+    .tools-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .module-box {
+        font-size: 10px;
+    }
+
+    .project {
+        flex-direction: column;
+    }
+
+    .project img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    aside.sidebar {
+        gap: 22px;
+        margin-top: 10px;
+    }
+
+    section.final-cta {
+        padding: 40px 5px 48px;
+    }
+
+    section.final-cta h2 {
+        font-size: 24px;
+    }
+
+    section.final-cta p {
+        font-size: 12px;
+    }
+
+    section.final-cta .cta-actions {
+        gap: 10px;
+    }
 }
