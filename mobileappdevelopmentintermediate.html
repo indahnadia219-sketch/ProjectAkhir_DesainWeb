@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mobile App Development Intermediate | Nexora Academy</title>
-  <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="layout.css">
-  <link rel="stylesheet" href="mobileappdevelopmentintermediate.css">
+  <meta name="description" content="Mobile App Development Beginner - Nexora Academy">
+  <title>Mobile App Development Beginner | Nexora Academy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="mobileappdevelopmentbeginner.css">
   <script src="site.js"></script>
 </head>
 <body>
-
-  <!-- NAVBAR -->
   <header class="nx-header">
   <div class="nx-header__inner">
     <a class="nx-brand" href="index.html"><span>Nexora</span><strong>Academy</strong></a>
@@ -43,177 +43,117 @@
 </header>
 
   <main>
-    <!-- HERO -->
     <section class="course-hero container">
       <div class="hero-copy">
-        <a class="back-link" href="kursus.html">← <span>Kursus</span></a>
-          <h1>Mobile App Development<br>Intermediate</h1>
-          <p>
-            Tingkatkan kemampuanmu dari dasar menuju pengembangan aplikasi mobile
-            lintas platform yang responsif, terintegrasi API, dan siap rilis ke
-            Play Store maupun App Store.
-          </p>
-
-          <div class="course-tags">
-            <span>▥ Intermediate</span>
-            <span>◷ 10 Minggu</span>
-            <span>▣ 16 Modul</span>
-          </div>
-        </div>
-
-        <div class="hero-image">
-          <img src="asset/mobile-app-intermediate.webp"
-               alt="Ilustrasi pembelajaran Mobile App Development">
+        <a class="back-link" href="kursus.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Kursus</span></a>
+        <h1>Mobile App Development<br>Beginner</h1>
+        <p>Pelajari dasar pengembangan aplikasi mobile dari nol hingga mampu membuat aplikasi sederhana yang fungsional dan modern.</p>
+        <div class="tags">
+          <span><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Beginner</span>
+          <span><i class="fa-solid fa-clock" aria-hidden="true"></i> 6 Minggu</span>
+          <span><i class="fa-solid fa-book-open" aria-hidden="true"></i> 7 Modul</span>
         </div>
       </div>
+      <img class="hero-image" src="asset/mobile-app-beginner.webp" alt="Ilustrasi pembelajaran mobile app development">
     </section>
 
-    <!-- COURSE DETAILS -->
     <section class="course-layout container">
-      <div class="main-content">
+      <div class="main-column">
         <section class="content-section about">
           <h2>Tentang Kursus</h2>
-          <p>
-            Kursus Mobile App Development Intermediate dirancang untuk kamu yang
-            sudah memahami dasar pemrograman aplikasi. Kamu akan mempelajari
-            arsitektur aplikasi modern, manajemen state, integrasi API, hingga
-            publikasi ke Play Store dan App Store.
-          </p>
+          <p>Kursus Mobile App Development Beginner dirancang untuk kamu yang ingin mulai mengembangkan aplikasi mobile. Kamu akan mempelajari dasar pengembangan aplikasi menggunakan Flutter, memahami bahasa pemrograman Dart, membangun antarmuka yang menarik, mengelola data, hingga mengintegrasikan aplikasi dengan Firebase.</p>
         </section>
 
-        <section class="content-section learning">
+        <section class="content-section learn">
           <h2>Apa yang akan dipelajari?</h2>
           <ul class="check-list">
-            <li>Memahami dan membangun antarmuka aplikasi yang responsif dan adaptif di berbagai ukuran layar (Android &amp; iOS) prinsip dasar desain grafis.</li>
-            <li>Menerapkan arsitektur bersih (<em>Clean Architecture</em>) dan manajemen state skala menengah.</li>
-            <li>Mengintegrasikan aplikasi dengan RESTful API, autentikasi pengguna, dan <em>push notification</em>.</li>
-            <li>Mengelola penyimpanan data lokal (<em>local database</em>) dan fitur <em>offline-first</em>.</li>
-            <li>Melakukan <em>debugging</em>, pengujian performa, serta <em>build &amp; deployment</em> ke Google Play Store / App Store.</li>
+            <li>Memahami konsep dasar pengembangan aplikasi mobile.</li>
+            <li>Menguasai dasar bahasa pemrograman Dart.</li>
+            <li>Membangun tampilan aplikasi menggunakan Flutter.</li>
+            <li>Mengatur navigasi dan interaksi antar halaman.</li>
+            <li>Mengelola data dan state secara dasar.</li>
           </ul>
         </section>
 
         <section class="content-section tools-section">
           <h2>Tools</h2>
-          <div class="tools-list">
-            <div class="tool-card">
-              <div class="tool-logo dart-logo">◆</div>
-              <span>Dart</span>
-            </div>
-            <div class="tool-card">
-              <div class="tool-logo flutter-logo">◢</div>
-              <span>Flutter</span>
-            </div>
-            <div class="tool-card">
-              <div class="tool-logo sqlite-logo">▰</div>
-              <span>SQLite</span>
-            </div>
-            <div class="tool-card">
-              <div class="tool-logo github-logo">⌘</div>
-              <span>GitHub</span>
-            </div>
-            <div class="tool-card">
-              <div class="tool-logo postman-logo">➤</div>
-              <span>Postman</span>
-            </div>
+          <div class="tools">
+            <div class="tool"><span class="tool-logo flutter">F</span><small>Flutter</small></div>
+            <div class="tool"><span class="tool-logo dart">◆</span><small>Dart</small></div>
+            <div class="tool"><span class="tool-logo firebase">♨</span><small>Firebase</small></div>
+            <div class="tool"><span class="tool-logo figma"><i></i><i></i><i></i><i></i><i></i></span><small>Figma</small></div>
           </div>
         </section>
 
-        <section class="content-section syllabus">
+        <section class="content-section modules-section">
           <h2>Materi Pembelajaran</h2>
-          <div class="syllabus-box">
+          <div class="module-box">
             <ol>
-              <li>Arsitektur Aplikasi Mobile &amp; Pemrograman Lanjutan</li>
-              <li>Responsivitas UI, Custom Widget &amp; Animasi Interaktif</li>
-              <li>Manajemen Lanjutan &amp; Deep Linking</li>
-              <li>State Management Skala Menengah (Bloc / Riverpod / Redux)</li>
-              <li>Konsumsi RESTful API, JSON Parsing &amp; Error Handling</li>
-              <li>Penyimpanan Lokal (SQLite) / Hive &amp; Sinkronisasi Offline</li>
-              <li>Autentikasi, Push Notification (Firebase) &amp; Akses Hardware (Kamera/GPS)</li>
-              <li>Proyek Akhir, Performance Profiling &amp; Deployment ke Store</li>
+              <li>Modul 1 : Pengenalan Mobile App Development</li>
+              <li>Modul 2 : Dasar Pemrograman Dart</li>
+              <li>Modul 3 : UI Layout dan Widget Flutter</li>
+              <li>Modul 4 : Navigasi dan Interaksi</li>
+              <li>Modul 5 : State Management Dasar</li>
+              <li>Modul 6 : Firebase dan Penyimpanan Data</li>
+              <li>Modul 7 : Project Akhir</li>
             </ol>
           </div>
         </section>
 
-        <section class="content-section final-project">
+        <section class="content-section project-section">
           <h2>Project Akhir</h2>
-          <div class="project-row">
-            <img src="asset/project-mobile-intermediate.webp"
-                 alt="Contoh proyek aplikasi mobile" loading="lazy" decoding="async">
+          <div class="project">
+            <img src="asset/project-mobile-beginner.webp" alt="Contoh project aplikasi mobile sederhana" loading="lazy" decoding="async">
             <div>
-              <h3>Aplikasi On-Demand Delivery / E-Wallet Mobile App</h3>
-              <p>
-                Membangun aplikasi mobile lintas platform lengkap dengan fitur
-                autentikasi OTP, pelacakan lokasi secara <em>real-time</em>,
-                manajemen transaksi berbasis API, penyimpanan riwayat lokal,
-                serta notifikasi status pesanan.
-              </p>
+              <h3>Aplikasi Mobile Sederhana</h3>
+              <p>Peserta membuat aplikasi mobile sederhana menggunakan Flutter dengan fitur: halaman login dan registrasi, halaman utama aplikasi, navigasi antar halaman, form input dan pengelolaan data.</p>
             </div>
           </div>
         </section>
       </div>
 
-      <!-- SIDEBAR -->
       <aside class="sidebar">
         <section class="side-card course-info">
           <h3>Informasi Kursus</h3>
-          <div class="info-list">
-            <div><span><b>▥</b> Level</span><span>Intermediate</span></div>
-            <div><span><b>◷</b> Durasi</span><span>10 Minggu</span></div>
-            <div><span><b>▣</b> Jumlah Modul</span><span>16 Modul</span></div>
-            <div><span><b>◉</b> Metode Belajar</span><span>Video, Live Mentoring, Praktik, Projek</span></div>
-            <div><span><b>♙</b> Sertifikat</span><span>Ya, Bersertifikat</span></div>
-          </div>
-          <p class="price-label">Harga Kursus</p>
-          <p class="price">Rp 800.000</p>
-          <a class="button" href="pendaftaran.html">Daftar Sekarang</a>
+          <div class="info-row"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><strong>Level</strong><span>Beginner</span></div>
+          <div class="info-row"><i class="fa-solid fa-clock" aria-hidden="true"></i><strong>Durasi</strong><span>6 Minggu</span></div>
+          <div class="info-row"><i class="fa-solid fa-book-open" aria-hidden="true"></i><strong>Jumlah Modul</strong><span>7 Modul</span></div>
+          <div class="info-row"><i class="fa-solid fa-circle-play" aria-hidden="true"></i><strong>Metode Belajar</strong><span>Video, Praktik, Projek</span></div>
+          <div class="info-row"><i class="fa-solid fa-award" aria-hidden="true"></i><strong>Sertifikat</strong><span>Ya, Bersertifikat</span></div>
+          <h4>Harga Kursus</h4>
+          <strong class="price">Rp 650.000</strong>
+          <a class="btn btn-primary side-btn" href="pendaftaran.html">Daftar Sekarang</a>
         </section>
 
-        <section class="side-card benefits">
+        <section class="side-card advantages">
           <h3>Keunggulan Kursus</h3>
-          <div class="benefit-item">
-            <span class="benefit-icon">♧</span>
-            <p><strong>Kurikulum Berstandar Industri</strong><br>Materi disusun mengikuti tech stack pengembangan mobile yang banyak dicari perusahaan teknologi saat ini.</p>
-          </div>
-          <div class="benefit-item">
-            <span class="benefit-icon">▱</span>
-            <p><strong>Berbasis Studi Kasus Nyata</strong><br>Membangun aplikasi fungsional dari perancangan arsitektur hingga siap rilis.</p>
-          </div>
-          <div class="benefit-item">
-            <span class="benefit-icon">♧</span>
-            <p><strong>Code Review &amp; Mentor Praktisi</strong><br>Evaluasi langsung atas struktur kode dan performa aplikasimu oleh mentor berpengalaman.</p>
-          </div>
-          <div class="benefit-item">
-            <span class="benefit-icon">♙</span>
-            <p><strong>Sertifikat &amp; Portofolio Siap Kerja</strong><br>Bukti kompetensi teknis serta aplikasi nyata sebagai modal melamar posisi Mobile Developer.</p>
-          </div>
+          <div class="advantage"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><p><b>Kurikulum Terstruktur</b><small>Materi disusun bertahap dan mudah diikuti.</small></p></div>
+          <div class="advantage"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i><p><b>Berbasis Praktik</b><small>Banyak latihan dan project nyata.</small></p></div>
+          <div class="advantage"><i class="fa-solid fa-user-tie" aria-hidden="true"></i><p><b>Mentor Profesional</b><small>Dibimbing oleh mentor berpengalaman.</small></p></div>
+          <div class="advantage"><i class="fa-solid fa-award" aria-hidden="true"></i><p><b>Sertifikat Resmi</b><small>Mendapatkan sertifikat sebagai bukti kompetensi.</small></p></div>
         </section>
 
         <section class="side-card suitable">
           <h3>Kursus Cocok untuk Kamu :</h3>
-          <ul class="check-list">
-            <li>Sudah menguasai dasar pemrograman (Dart/JavaScript) dan pembuatan layout dasar aplikasi mobile.</li>
-            <li>Ingin naik level dari membuat tampilan statis menjadi aplikasi dinamis yang terhubung ke server.</li>
-            <li>Ingin membangun portofolio aplikasi mobile siap rilis untuk berkarier sebagai Mobile App Developer.</li>
+          <ul class="check-list compact">
+            <li>Baru mulai belajar pengembangan aplikasi mobile.</li>
+            <li>Tertarik membuat aplikasi sendiri.</li>
+            <li>Ingin membangun portofolio di bidang mobile development.</li>
           </ul>
         </section>
       </aside>
     </section>
 
-    <!-- CALL TO ACTION -->
-    <section class="cta container">
+    <section class="cta container" id="daftar">
       <h2>Siap Memulai Perjalanan Digitalmu?</h2>
-      <p>
-        Tingkatkan kemampuanmu dan mulai perjalanan menuju dunia digital.<br>
-        Pilih bidang yang ingin kamu pelajari dan mulai membangun portofolio profesional.
-      </p>
-      <div class="cta-buttons">
-        <a class="button" href="pendaftaran.html">Daftar Sekarang</a>
-        <a class="button button-outline" href="contact.html">Hubungi Kami</a>
+      <p>Tingkatkan kemampuanmu dan mulai perjalanan menuju dunia digital.<br> Pilih bidang yang ingin kamu pelajari dan mulai membangun portofolio profesional.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="pendaftaran.html">Daftar Sekarang</a>
+        <a class="btn btn-outline" href="contact.html">Hubungi Kami</a>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer class="nx-footer">
   <div class="nx-footer__inner">
     <div class="nx-footer__grid">
@@ -271,6 +211,5 @@
     </div>
   </div>
 </footer>
-
 </body>
 </html>
