@@ -1,6 +1,6 @@
 // Google Apps Script untuk menerima pendaftaran Nexora Academy.
 // Buat Google Sheet, salin ID spreadsheet dari URL, lalu isi variabel di bawah.
-const SPREADSHEET_ID = "https://docs.google.com/spreadsheets/d/1BmHgux1eHskUsWEeTK01HrmSylAr8usXRWhbKQZafeI/edit?usp=sharing";
+const SPREADSHEET_ID = "https://script.google.com/macros/s/AKfycbwRWF42TYJQh549uv_TFcTZnU6nZ-jA7bAMdGeJSfTNuyPBmDEC3qMLbWXBY-JELFzXrQ/exec";
 const SHEET_NAME = "Pendaftar";
 
 function doPost(e) {

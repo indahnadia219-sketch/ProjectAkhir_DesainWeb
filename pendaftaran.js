@@ -1,3 +1,7 @@
+
+const GOOGLE_SCRIPT_URL =
+    'https://script.google.com/macros/s/AKfycbwRWF42TYJQh549uv_TFcTZnU6nZ-jA7bAMdGeJSfTNuyPBmDEC3qMLbWXBY-JELFzXrQ/exec';
+
 const form = document.getElementById('form-pendaftaran');
 const consent = document.getElementById('persetujuan');
 const submitButton = document.getElementById('submit-button');
@@ -14,17 +18,28 @@ const fields = {
 const emailPattern =
     /^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 
-// Menampilkan pesan error
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[char];
+    });
+}
+
 function showError(name, message) {
     const field = fields[name];
     const error = document.getElementById(`${name}-error`);
 
     field.classList.toggle('invalid', Boolean(message));
     field.setAttribute('aria-invalid', message ? 'true' : 'false');
-    error.textContent = message || '';
+
+    if (error) error.textContent = message || '';
 }
 
-// Validasi setiap input
 function validateField(name) {
     const value = fields[name].value.trim();
     let message = '';
@@ -49,13 +64,13 @@ function validateField(name) {
     return message === '';
 }
 
-// Mengatur tombol berdasarkan persetujuan
 function updateSubmitState() {
     submitButton.disabled = !consent.checked;
-    document.getElementById('persetujuan-error').textContent = '';
+
+    const error = document.getElementById('persetujuan-error');
+    if (error) error.textContent = '';
 }
 
-// Validasi ketika input berubah
 Object.keys(fields).forEach((name) => {
     const field = fields[name];
 
@@ -76,23 +91,24 @@ Object.keys(fields).forEach((name) => {
 
 consent.addEventListener('change', updateSubmitState);
 
-// Membuat kode pendaftaran
 function buatKode() {
     return 'NXA-' + Math.random().toString(36)
-        .substring(2, 6).toUpperCase();
+        .substring(2, 8).toUpperCase();
 }
 
-// Menyimpan data di browser
 function simpanPendaftar(data) {
     const daftar = JSON.parse(
         localStorage.getItem('nexoraPendaftar') || '[]'
     );
 
     daftar.push(data);
-    localStorage.setItem('nexoraPendaftar', JSON.stringify(daftar));
+
+    localStorage.setItem(
+        'nexoraPendaftar',
+        JSON.stringify(daftar)
+    );
 }
 
-// Menampilkan konfirmasi berhasil
 function tampilkanBerhasil(data) {
     const box = form.parentElement;
 
@@ -105,8 +121,9 @@ function tampilkanBerhasil(data) {
             <h2>Pendaftaran Diterima!</h2>
 
             <p class="success-message">
-                Terima kasih, <strong>${escapeHTML(data.nama)}</strong>!
-                Pendaftaran kursusmu berhasil dicatat.
+                Terima kasih,
+                <strong>${escapeHTML(data.nama)}</strong>!
+                Permintaan pendaftaranmu sudah dikirim.
             </p>
 
             <div class="success-details">
@@ -128,7 +145,9 @@ function tampilkanBerhasil(data) {
 
             <p class="code-label">KODE PENDAFTARAN</p>
 
-            <div class="registration-code">${data.kode}</div>
+            <div class="registration-code">
+                ${escapeHTML(data.kode)}
+            </div>
 
             <p class="code-note">
                 Simpan kode ini sebagai bukti pendaftaranmu.
@@ -143,12 +162,13 @@ function tampilkanBerhasil(data) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Proses pengiriman formulir
-form.addEventListener('submit', function(event) {
+// Mengirim data ke Google Sheets
+form.addEventListener('submit', async function(event) {
     event.preventDefault();
 
     const results = Object.keys(fields).map(validateField);
-    const consentError = document.getElementById('persetujuan-error');
+    const consentError =
+        document.getElementById('persetujuan-error');
 
     if (!consent.checked) {
         consentError.textContent =
@@ -167,6 +187,9 @@ form.addEventListener('submit', function(event) {
         return;
     }
 
+    const feedback = document.getElementById('form-feedback');
+    const originalText = submitButton.textContent;
+
     const data = {
         kode: buatKode(),
         waktu: new Date().toISOString(),
@@ -175,16 +198,46 @@ form.addEventListener('submit', function(event) {
         telepon: fields.telepon.value.trim(),
         status: fields.status.value,
         kursus: fields.kursus.value,
-        level: fields.level.value
+        level: fields.level.value,
+        persetujuan: consent.checked
     };
 
+    submitButton.disabled = true;
+    submitButton.textContent = 'Mengirim pendaftaran...';
+
+    if (feedback) feedback.textContent = '';
+
     try {
-        simpanPendaftar(data);
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(data)
+        });
+
+        // Simpan salinan lokal sebagai cadangan
+        try {
+            simpanPendaftar(data);
+        } catch (storageError) {
+            console.warn('Cadangan browser gagal disimpan.');
+        }
+
         tampilkanBerhasil(data);
+
     } catch (error) {
-        document.getElementById('form-feedback').textContent =
-            'Data gagal disimpan. Periksa penyimpanan browser.';
+        console.error('Pengiriman gagal:', error);
+
+        if (feedback) {
+            feedback.textContent =
+                'Pengiriman gagal. Periksa koneksi internet dan coba lagi.';
+        }
+
+        submitButton.disabled = false;
+        submitButton.textContent = originalText;
     }
 });
+
 // Kondisi awal
 updateSubmitState();
